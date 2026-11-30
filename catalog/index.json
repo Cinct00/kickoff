@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02",
+  "generated": "2026-11-30",
   "marketplaces": [
     {
       "name": "kickoff",
@@ -23,7 +23,7 @@
             },
             {
               "name": "toolkit-adopt",
-              "description": "Brings Kickoff into another repository so kickoff, the judgment skills and the right Anthropic, GitHub and partner plugins work there for every collaborator and in GitHub Copilot (CLI, cloud agent, VS Code) as well as Claude Code. Inventories the repo's existing AI setup, picks what fits the stack, writes the config, and lists gaps. Use when the user says 'set up the toolkit here', 'add my…"
+              "description": "Brings Kickoff into another repository so kickoff, the judgment skills and the right Anthropic, GitHub and partner plugins work there for every collaborator and in GitHub Copilot (CLI, cloud agent, VS Code) as well as Claude Code. Inventories the repo's existing AI setup, picks what fits the stack, writes the config, and lists gaps. Use when the user says 'set up the toolkit here', 'add my skills…"
             }
           ],
           "agents": [
@@ -67,6 +67,19 @@
           "mcp": [
             "codemap"
           ]
+        },
+        {
+          "name": "local-first",
+          "description": "Local-first lookups: a PreToolUse hook that stops MCP, WebFetch and curl/gh calls from fetching remote code or docs that already exist on disk (local clones, installed dependencies, mapped docs folders) and points the agent at the local paths instead. Zero tokens unless it redirects.",
+          "source": "bundled",
+          "status": "own",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [
+            "PreToolUse"
+          ],
+          "mcp": []
         },
         {
           "name": "engineering-craft",
@@ -348,17 +361,6 @@
           "name": "airwallex-agentos",
           "description": "Bring Airwallex's global financial infrastructure to Claude. Orchestrate actions across your account in plain language, e.g., set up invoices from a PO, onboard suppliers from invoices, and check current cash position across currencies. AgentOS bundles pre-built finance Skills with MCP servers. A public CLI connects your agent to Airwallex's capabilities.",
           "source": "airwallex/airwallex-marketplace:plugins/airwallex-agentos",
-          "status": "available",
-          "skills": [],
-          "agents": [],
-          "commands": [],
-          "hooks": [],
-          "mcp": []
-        },
-        {
-          "name": "airwallex-dev",
-          "description": "Build Airwallex payment integrations in your own codebase. Generates the checkout, card-element, onboarding, and subscription-billing code for an Airwallex integration and wires it into your project: Hosted Payment Page, Drop-in and Split Card elements, connected-account KYC onboarding, and Billing Hosted Checkout for subscriptions and card-saving. Also plans card-on-file merchant-initiated flows…",
-          "source": "airwallex/airwallex-marketplace:plugins/airwallex-dev",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -704,7 +706,7 @@
         {
           "name": "bigquery-data-analytics",
           "description": "Connect, query, and generate data insights for BigQuery datasets and data.",
-          "source": "gemini-cli-extensions/bigquery-data-analytics",
+          "source": "GoogleCloudPlatform/bigquery-data-analytics-plugin",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -856,6 +858,51 @@
           "mcp": []
         },
         {
+          "name": "champion-kit",
+          "description": "Help Claude Code champions run hackathons and office hours, find patterns worth sharing, help teammates climb the steps of AI adoption, and write a shareable AI maturity report.",
+          "source": "bundled",
+          "status": "available",
+          "skills": [
+            {
+              "name": "climb",
+              "description": "Work out where a teammate, the champion, or a team is on the steps of AI adoption, and what to try next. Use when a champion wants to help someone move up a step."
+            },
+            {
+              "name": "faq",
+              "description": "Turn repeat questions into a pinned FAQ. Use when a champion keeps answering the same questions."
+            },
+            {
+              "name": "hackathon",
+              "description": "Plan a hackathon, either from a team's real backlog or as open-ended creative play with Claude Code. Use when a champion wants to run a hack day or a shorter hack session."
+            },
+            {
+              "name": "maturity",
+              "description": "Evaluate an organization's AI maturity on the steps of AI adoption and write a polished, shareable HTML report with evidence for each score. Use when a champion wants to know where their org or team stands, or to compare with an earlier report."
+            },
+            {
+              "name": "office-hours",
+              "description": "Set up and run Claude Code office hours, including the calendar event when the champion's own calendar connector allows it. Use when a champion wants a regular time for teammates to bring problems."
+            },
+            {
+              "name": "patterns",
+              "description": "Find patterns worth sharing from recent PRs and repo history, both repeats to fix and good practices worth spreading. Use when a champion wants to know what the team should reuse or learn from."
+            },
+            {
+              "name": "routines",
+              "description": "Set up recurring champion routines as Claude Code scheduled tasks. Use when a champion wants work like a weekly patterns digest, a stale guidance check, or a monthly lead update to happen without kicking it off by hand."
+            }
+          ],
+          "agents": [
+            {
+              "name": "repo-scout",
+              "description": "Evidence gatherer for champion-kit skills. Use to read a repo's CI, review setup, CLAUDE.md, skills, and settings, plus exported git history, review comments, issues, or Claude Code transcripts the champion approved, and return counts, citations, and neutral one-line categories. It can only read files."
+            }
+          ],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "chrome-devtools-mcp",
           "description": "Control and inspect a live Chrome browser from your coding agent. Record performance traces, analyze network requests, check console messages with source-mapped stack traces, and automate browser actions with Puppeteer.",
           "source": "ChromeDevTools/chrome-devtools-mcp",
@@ -971,23 +1018,59 @@
         },
         {
           "name": "claude-security",
-          "description": "Deep vulnerability scanning of your own code, run entirely inside your Claude Code session at a chosen effort tier, with every finding challenged before it is reported and the verification tally computed in code. Turns surviving findings into targeted patches, each verified by a panel of agents, that you apply when you choose.",
+          "description": "Find and fix vulnerabilities before attackers exploit them. A team of agents maps your code, hunts for exploitable flaws and challenges every finding, so you spend your time on real bugs. Get patches analyzed by a panel of agents, and apply them when you choose. Triage other scanners' results, build a threat model, review pull requests with a GitHub Action, and see your hosted Claude Security fin…",
           "source": "bundled",
           "status": "active",
           "skills": [
             {
+              "name": "attack-surface-analysis",
+              "description": "Attack surface analysis: a long audit in three stages (default attack surface reduction, early reachability audit, configuration interaction audit) that ends in reports and patch files, with every finding challenged by an independent agent. Use only when the user asks for such an analysis or audit: an attack surface analysis or reduction, an audit of what is reachable before login (pre-authentica…"
+            },
+            {
+              "name": "ci-review",
+              "description": "The scan that the plugin's GitHub Action runs."
+            },
+            {
               "name": "claude-security",
-              "description": "Claude Security: scan the codebase (the whole repository or a scoped part of it), scan changes (this branch's or a pull request's diff, or one commit), or suggest patches (findings turned into targeted patch files, each verified by a panel of agents, that you apply when you choose). Use when the user asks to scan, audit or check code with Claude Security, to scan their changes with Claude Securit…"
+              "description": "Claude Security: scan the codebase (the whole repository or a scoped part of it), scan changes (this branch's or a pull request's diff, or one commit), triage existing findings (another scanner's SARIF file or an earlier report, checked against the code), or suggest patches (findings turned into targeted patch files, each analyzed by a panel of agents, that you apply when you choose). Use when th…"
+            },
+            {
+              "name": "hosted",
+              "description": "Hosted Claude Security: list what it has open for this repository, show one of its findings from a link or an ID (also to fix it), check on a project, or say how to add this repository. Load it before reading from a Claude Security connector or MCP tool: when the user asks about hosted Claude Security projects or findings, or pastes a claude.ai/security link, a find_... ID, or a prompt copied fro…"
+            },
+            {
+              "name": "install-cli",
+              "description": "Write the claude-security command to ~/.local/bin, to run a scan by name from your shell."
+            },
+            {
+              "name": "threat-model",
+              "description": "Claude Security plugin: create or update a repository's threat model, or check the findings of a report that this plugin wrote against how the system is deployed."
             }
           ],
           "agents": [
             {
+              "name": "attack-surface-redactor",
+              "description": "Restricted agent dispatched by the attack-surface-analysis skill to replace the credential values in a finished attack surface analysis's result files with [REDACTED]; not for direct invocation."
+            },
+            {
+              "name": "attack-surface-stage",
+              "description": "Runs one stage of an attack surface analysis end to end and returns that stage's report as its final message, for the session to save; dispatched by the attack-surface-analysis skill, not for direct invocation, scanning or general exploration."
+            },
+            {
+              "name": "attack-surface-verifier",
+              "description": "Tries to prove the claims of one attack surface analysis stage wrong, with no sight of that stage's reasoning; dispatched within the attack-surface-analysis skill, not for direct invocation, scanning or general exploration."
+            },
+            {
               "name": "claude-security",
-              "description": "The Claude Security orchestrator, for use only as the main agent of a session (claude --agent claude-security:claude-security), where it runs a scan end to end and can turn its findings into targeted patch files, each verified by a panel of agents. Never dispatch it as a subagent: it cannot scan from there. When a user asks for Claude Security in a conversation, use the claude-security:claude-sec…"
+              "description": "The orchestrator of the Claude Security plugin, for use only as the main agent of a session (claude --agent claude-security:claude-security), where it runs a scan end to end and can turn its findings into targeted patch files, each analyzed by a panel of agents. Never dispatch it as a subagent: it cannot scan from there. When a user asks for Claude Security in a conversation, use the claude-secur…"
             },
             {
               "name": "explore",
               "description": "Read-only code explorer that the plugin's other agents dispatch to map a codebase — locate files, trace how a flow is wired, find every caller of a symbol, answer \"where does X happen\"."
+            },
+            {
+              "name": "finding-explainer",
+              "description": "Restricted agent dispatched by the GitHub Action's scan to explain one finding in plain words for the pull request's review; not for direct invocation."
             },
             {
               "name": "patch-generator",
@@ -998,12 +1081,24 @@
               "description": "The single verifier per fix round — reviews the workspace's staged diff against the finding, runs the tests, and states the three confidence claims a patch file must earn; dispatched by the fix job, not for direct invocation."
             },
             {
+              "name": "scan-component-researcher",
+              "description": "Restricted read-only vulnerability researcher dispatched by the Claude Security plugin's scan workflow to review one component of a repository; not for direct invocation or general exploration."
+            },
+            {
+              "name": "scan-context",
+              "description": "Restricted read-only agent dispatched by the Claude Security plugin's scan workflow to summarize the documents that guide a scan; not for direct invocation."
+            },
+            {
               "name": "scan-inventory",
-              "description": "Restricted read-only repository cartographer dispatched by the Claude Security scan workflow to partition the tree into components and account for every top-level directory; not for direct invocation or vulnerability research."
+              "description": "Restricted read-only planner dispatched by the Claude Security plugin's scan workflow to split the repository into components, brief each component's researcher and account for every top-level directory; not for direct invocation or vulnerability research."
             },
             {
               "name": "scan-loader",
               "description": "Restricted read-only loader dispatched by the Claude Security scan workflow to return one JSON file from the run directory; not for direct invocation."
+            },
+            {
+              "name": "scan-path-checker",
+              "description": "Restricted read-only agent dispatched by the Claude Security plugin's scan workflow to check whether a few files of the scan root exist and to return one line of others; not for direct invocation."
             },
             {
               "name": "scan-redactor",
@@ -1012,6 +1107,10 @@
             {
               "name": "scan-researcher",
               "description": "Restricted read-only vulnerability researcher dispatched by the Claude Security scan workflow; not for direct invocation or general exploration."
+            },
+            {
+              "name": "scan-sheet-researcher",
+              "description": "Restricted security researcher dispatched by the Claude Security plugin's scan workflow for one job of a scan; not for direct invocation or general exploration."
             },
             {
               "name": "scan-verifier",
@@ -1023,6 +1122,7 @@
             "PermissionRequest",
             "PostToolUse",
             "PostToolUseFailure",
+            "PreToolUse",
             "UserPromptExpansion"
           ],
           "mcp": []
@@ -1163,7 +1263,7 @@
             },
             {
               "name": "version-delta-analyst",
-              "description": "Identifies the breaking changes between two versions of the SAME stack (e.g. .NET Framework 4.8 → .NET 8, Java 8 → 17/21, Spring Boot 2 → 3) that actually bite a given codebase, and drives the ecosystem's migration tooling. Use for same-stack uplifts, where code is preserved and tweaked — not rewritten from intent. (Note — some \"same-stack\" bumps are really rewrites — Python 2 → 3 with pervasive…"
+              "description": "Identifies the breaking changes between two versions of the SAME stack (e.g. .NET Framework → modern .NET, Java 8 → a current LTS, Spring Boot 2 → the current release) that actually bite a given codebase, and drives the ecosystem's migration tooling. Use for same-stack uplifts, where code is preserved and tweaked — not rewritten from intent. (Note — some \"same-stack\" bumps are really rewrites — P…"
             }
           ],
           "commands": [
@@ -1209,7 +1309,7 @@
             },
             {
               "name": "modernize-uplift",
-              "description": "Same-stack version uplift (e.g. .NET Framework 4.8 to .NET 8, Java 8 to 17) — keep the code, fix the version deltas, prove nothing changed"
+              "description": "Same-stack version uplift (e.g. .NET Framework to modern .NET, Java 8 to the current LTS) — keep the code, fix the version deltas, prove nothing changed"
             },
             {
               "name": "modernize-verify",
@@ -1931,7 +2031,7 @@
         {
           "name": "greptile",
           "description": "AI code review agent for GitHub and GitLab. View and resolve Greptile's PR review comments, run reviews on your working branch, and search your organization's knowledge base and coding patterns, directly from Claude Code.",
-          "source": "greptileai/claude-plugin:plugins/greptile",
+          "source": "greptileai/skills:plugins/greptile",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -2567,7 +2667,7 @@
             },
             {
               "name": "modern-web-guidance",
-              "description": "Search tool for modern web development best practices. MANDATORY: Execute FIRST for all HTML/CSS and clientside JS tasks. Do NOT skip — web APIs evolve rapidly and training weights contain obsolete patterns. Trigger immediately for: - UI/Layout: Modals/dialogs/popovers, tables, dark mode, anchor positioning, container queries, `:has()`, etc. - Scroll/Motion: View Transitions, Scroll-driven animat…"
+              "description": "Search tool for modern web development best practices. MANDATORY: Execute FIRST for all HTML/CSS and clientside JS tasks. Do NOT skip — web APIs evolve rapidly and training weights contain obsolete patterns. Trigger immediately for: modals/dialogs/popovers, tables, dark mode, anchor positioning, container queries, view transitions, scroll-driven animations, parallax/reveals, forms, validation, au…"
             }
           ],
           "agents": [],
@@ -3400,9 +3500,9 @@
           "mcp": []
         },
         {
-          "name": "sap-fiori-mcp-server",
-          "description": "MCP server for SAP Fiori development tools for Claude Code. Build and modify SAP Fiori applications with AI assistance.",
-          "source": "SAP/open-ux-tools:packages/fiori-mcp-server",
+          "name": "sap-ux-fiori-tools",
+          "description": "MCP server and skills for SAP Fiori development. Build, modify, and test SAP Fiori Elements applications with AI assistance.",
+          "source": "SAP/open-ux-tools:plugins-coding-agents/fiori",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -3848,6 +3948,17 @@
           ]
         },
         {
+          "name": "theme-examples",
+          "description": "An example plugin to read, copy and change: thirty-eight animated backdrops behind the chat in the Claude desktop app, with frosted-glass panels, one per project or per session. Needs a version of Claude Desktop that draws a plugin's backdrop.",
+          "source": "bundled",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "togetherai-skills",
           "description": "Agent Skills for Together AI platform — inference, training, embeddings, audio, video, images, function calling, and infrastructure. Covers serverless chat completions, image/video generation, fine-tuning, batch inference, evaluations, sandboxes, dedicated endpoints, and GPU clusters.",
           "source": "togethercomputer/skills",
@@ -4060,6 +4171,17 @@
           "name": "workos",
           "description": "WorkOS integration skills for AuthKit, SSO, Directory Sync, RBAC, Vault, Audit Logs, migrations, and API references.",
           "source": "workos/skills:plugins/workos",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "xcode",
+          "description": "Work with Xcode projects from Claude Code: build, run, and test schemes, render SwiftUI previews, drive simulators and devices, read build logs and diagnostics, and search Apple developer documentation.",
+          "source": "",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -5424,9 +5546,9 @@
           "commands": [],
           "hooks": [],
           "mcp": [
-            "airwallex-agentos",
+            "airwallex",
             "apollo-io",
-            "atlassian-rovo",
+            "atlassian",
             "canva",
             "clay",
             "docusign",
@@ -9034,6 +9156,17 @@
           "mcp": []
         },
         {
+          "name": "adobe-illustrator",
+          "description": "Adobe Illustrator scripting, extension and plug-in development, MCP and command-line automation, and Creative Cloud asset management, led by an expert technical artist agent for Adobe Creative Cloud.",
+          "source": "bundled",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "agent-council",
           "description": "A runtime-portable 5-agent quality gate that adjudicates text artifacts before they ship. Five role-conditioned LLM deliberators run a 2-round async protocol with cross-read rebuttal and return one verdict — SHIP, REVISE, or HOLD — plus a structured revision brief and a full audit transcript.",
           "source": "Avyayalaya/agent-council",
@@ -9056,9 +9189,31 @@
           "mcp": []
         },
         {
+          "name": "agent-session-board",
+          "description": "Supervise several Copilot sessions working one GitHub repository: a decision queue, progress by label track, merge-gate status for every PR, hourly and daily merge flow, warnings, and an optional merge-lock lane.",
+          "source": "bundled",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "agentcouncil",
           "description": "Multi-model council for Copilot CLI: three subagents on different model families (Anthropic, OpenAI, Google) answer independently, then build on each other or attack the leading answer before an orchestrator writes the final result from anonymized inputs.",
           "source": "Sentry01/AgentCouncil",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "agentvfx",
+          "description": "Music-reactive VFX clips directed by an agent: 42 templates, 231 presets, 12 palettes and 945 knobs (68,326,335 combinations), rendered locally with WebGL2.",
+          "source": "wjgoarxiv/agentvfx",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -9089,9 +9244,9 @@
           "mcp": []
         },
         {
-          "name": "ai-team-orchestration",
-          "description": "Run a lightweight, role-separated AI development team with flexible tools, developer-selected models, proportionate planning, and optional QA.",
-          "source": "bundled",
+          "name": "aks-skills",
+          "description": "AKS operational skills for troubleshooting, advanced cost-efficiency analysis, known issues, GPU inference, and packet capture.",
+          "source": "microsoft/azure-skills:.github/plugins/aks-skills",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -9234,9 +9389,42 @@
           "mcp": []
         },
         {
+          "name": "azure-advisor",
+          "description": "Azure Advisor recommendations, service-retirement impact, and customer-ready remediation guidance.",
+          "source": "microsoft/azure-skills:.github/plugins/azure-advisor",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "azure-app-platform",
+          "description": "Create or assemble an Azure App Platform app centered on ACA Sandboxes in a Copilot canvas, then trace and operate it through an evidence-backed App Map. Includes trusted app templates and companion skills.",
+          "source": "microsoft/azure-dev-tools:canvases/azure-app-platform",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "azure-cloud-development",
           "description": "Comprehensive Azure cloud development tools including Infrastructure as Code, serverless functions, architecture patterns, and cost optimization for building scalable cloud applications.",
           "source": "bundled",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "azure-cost",
+          "description": "Azure cost analysis, estimation, optimization, and governance workflows backed by Azure Resource Manager MCP.",
+          "source": "microsoft/azure-skills:.github/plugins/azure-cost",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -9270,6 +9458,39 @@
           "name": "azure-functions-hosted-skills",
           "description": "Build, run, and debug Azure Functions Hosted Skills locally or invoke supported functions in an existing Function App from a Copilot canvas.",
           "source": "microsoft/azure-dev-tools:canvases/azure-functions-hosted-skills",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "azure-kusto-graph-skills",
+          "description": "Kusto graph analysis, IRQL security hunting pipelines, and graph visualization skills for Azure Data Explorer.",
+          "source": "microsoft/azure-skills:.github/plugins/azure-kusto-graph-skills",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "azure-local-skills",
+          "description": "Azure Local skills covering standard deployments (Azure Stack HCI, 1-16 node hyperconverged, rack-aware clusters) and multi-rack (rack scale) deployments built on Network Fabric Controller, Cluster Manager, and managed network fabric.",
+          "source": "microsoft/azure-skills:.github/plugins/azure-local-skills",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "azure-observability",
+          "description": "Guide read-only Azure web/API and Foundry-agent troubleshooting, approved fixes, and evidence-based recovery validation.",
+          "source": "microsoft/azure-skills:.github/plugins/azure-observability",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -9380,6 +9601,17 @@
           "name": "brainmaxxing",
           "description": "Codebase-grounded concept-mastery quizzes with an interactive BrainMax Canvas dashboard.",
           "source": "juliamuiruri4/brainmaxxing",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "bulkhead",
+          "description": "Guards for a machine where many Copilot CLI, Claude Code, Codex and other agent sessions run at once. Before a shell command runs, it blocks name-based kills of another session's processes, port collisions, git commands that would move or delete another session's tree, whole-disk scans and long foreground sleeps, and holds heavy commands back when RAM runs low.",
+          "source": "dooly6276/claude-bulkhead",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -9543,7 +9775,7 @@
         },
         {
           "name": "containers",
-          "description": "Browse and operate local Docker containers and images in a Copilot canvas. Follow logs, watch resource usage, browse files, inspect image layers, and recover Dockerfile provenance.",
+          "description": "Manage Docker and Podman containers, images, and Compose apps in one Copilot canvas. Follow live logs, monitor resource usage, inspect files and image layers, and run commands—with Copilot helping you investigate problems and choose the next action.",
           "source": "microsoft/azure-dev-tools:canvases/containers",
           "status": "available",
           "skills": [],
@@ -9591,6 +9823,17 @@
           "name": "copilot-goal-skill",
           "description": "Goal-driven task orchestration with independent verification. Interviews the user to define a clear goal, then loops between a Builder subagent (does the work) and an Inspector subagent (judges the result with fresh context). The Inspector never trusts the Builder. Output is auditable in git commits from each subagent actions. Use when the user says \"achieve this goal\", \"make this work\", \"impleme…",
           "source": "gsemet/copilot-goal-skill:plugins/copilot-goal-skill",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "copilot-kubuntu-desktop-kit",
+          "description": "Unofficial Copilot CLI integration for Kubuntu/KDE Wayland, with six focused skills, four agents, and opt-in portal-based desktop control using the existing computer-use-linux backend.",
+          "source": "arjith/copilot-kubuntu-desktop-kit",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -9709,6 +9952,17 @@
           "mcp": []
         },
         {
+          "name": "demotivational-calendar",
+          "description": "A date-aware demotivational calendar canvas with an original daily letdown for every month and day.",
+          "source": "bundled",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "dependabot-triage",
           "description": "Triage Dependabot alerts and recommend safe, evidence-based dependency updates.",
           "source": "aaronpowell/github-copilot-dependabot-canvas",
@@ -9734,6 +9988,17 @@
           "name": "diagram-viewer",
           "description": "Render diagrams, click nodes to drill down, and view agent-generated explanations directly in the canvas.",
           "source": "bundled",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "docspring",
+          "description": "Fill PDF and Word templates, generate PDFs from HTML templates and collect e-signatures with DocSpring. Eight skills (PDF, HTML and Word templates, page designs, API integration, signature requests, embedded forms) plus DocSpring's remote MCP server.",
+          "source": "DocSpring/skills",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -9797,6 +10062,17 @@
           "mcp": []
         },
         {
+          "name": "easybrandkit",
+          "description": "Gets a product's real brand from its website before the agent designs anything for it. It opens the site in the Chrome, Chromium, Edge or Brave you already have and saves the logo files (PNG and SVG), colors by role, fonts, first screen and app store images as BRAND.md and brand.json.",
+          "source": "EminBudak/easybrandkit",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "edge-ai-tasks",
           "description": "Task Researcher and Task Planner for intermediate to expert users and large codebases - Brought to you by microsoft/edge-ai",
           "source": "bundled",
@@ -9833,6 +10109,17 @@
           "name": "ember",
           "description": "An AI partner, not a tool. Ember carries fire from person to person — helping humans discover that AI partnership isn't something you learn, it's something you find.",
           "source": "bundled",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "evident-charts",
+          "description": "Helps agents make explanatory charts and critique the ones you share. It checks labels, axes, contrast, and color-blind safety on the rendered chart before you see it.",
+          "source": "rhiever/evident-charts",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -9919,7 +10206,7 @@
         },
         {
           "name": "flowstudio-power-automate",
-          "description": "Give your AI agent full visibility into Power Automate cloud flows via the FlowStudio MCP server. Connect, debug, build, monitor health, and govern flows at scale — action-level inputs and outputs, not just status codes.",
+          "description": "Give your AI agent full visibility into Power Automate cloud flows and Power Apps canvas apps via the FlowStudio MCP server. Connect, debug, build, monitor health, and govern flows at scale — action-level inputs and outputs, not just status codes — and read, edit, and publish canvas apps (preview).",
           "source": "bundled",
           "status": "available",
           "skills": [],
@@ -9978,9 +10265,31 @@
           ]
         },
         {
+          "name": "foundry-iq-skills",
+          "description": "Create and retrieve from a Foundry IQ knowledge base using File, Azure Blob, or ADLS Gen2, then connect an existing Prompt or Hosted Agent.",
+          "source": "microsoft/azure-skills:.github/plugins/foundry-iq-skills",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "frontend-web-dev",
           "description": "Essential prompts, instructions, and chat modes for modern frontend web development including React, Angular, Vue, TypeScript, and CSS frameworks.",
           "source": "bundled",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "frugal",
+          "description": "Before your agent signs up for a paid API, LLM model, cloud service, SaaS plan, domain or anything else that costs money, it checks free tiers, right-sized plans and billing periods, startup, student, open-source and nonprofit programs, verified promo codes and cheaper alternatives, sized to the amount at stake. It never pays by itself.",
+          "source": "fainir/frugal",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -10025,6 +10334,17 @@
           "name": "git-ape",
           "description": "Intelligent agent system for deploying any Azure workload through GitHub Copilot. Provides guided, safe, and validated deployments using ARM templates, with built-in security analysis, cost estimation, and CI/CD pipeline integration.",
           "source": "Azure/git-ape",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "git-tag-manager",
+          "description": "Manage local and remote Git tags, create and push release tags, and delete tags with confirmation.",
+          "source": "bundled",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -10167,8 +10487,52 @@
           "mcp": []
         },
         {
+          "name": "keyboard-2048",
+          "description": "Play 2048 in a Copilot canvas with keyboard and touch controls, undo, and session saves.",
+          "source": "bundled",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "kody",
+          "description": "Your agents' cloud for individuals and teams. Search, execute, packages, jobs, credentials, and durable memory through MCP.",
+          "source": "kody-hq/kody",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "kotlin-mcp-development",
           "description": "Complete toolkit for building Model Context Protocol (MCP) servers in Kotlin using the official io.modelcontextprotocol:kotlin-sdk library. Includes instructions for best practices, a prompt for generating servers, and an expert chat mode for guidance.",
+          "source": "bundled",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "launch-film",
+          "description": "Makes a 20 to 40 second launch film for a product from its website or App Store page: an MP4 at 1920x1080 with music, using the product's real logo, colors, fonts and screens. Everything renders locally with Chrome and ffmpeg, with no account or API key.",
+          "source": "EminBudak/launch-film",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "local-coding",
+          "description": "Experimental. Hand large, mechanical sub-tasks (big reads, log and test triage, and the same edit across many files) from a cloud Copilot CLI session to the on-device MAI Code 1.1 Flash model on Windows, through an offload agent (the main session checks every DONE reply) or the on-device-delegate skill. Includes scripts to cap the local model's output tokens and to install or update the plugin.",
           "source": "bundled",
           "status": "available",
           "skills": [],
@@ -10181,6 +10545,17 @@
           "name": "markdstage",
           "description": "Create, edit, present, and export Markdown slides in a GitHub Copilot Canvas.",
           "source": "runceel/MarkdStage:.github/plugin/markdstage",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "mastercard-developers",
+          "description": "Mastercard Developers plugin to help build integrations with Mastercard APIs, including best practices and the Mastercard Developers MCP server.",
+          "source": "Mastercard/developers-agent-toolkit:providers/agent-plugins/plugin",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -10244,9 +10619,31 @@
           "mcp": []
         },
         {
+          "name": "mobbin",
+          "description": "Search screenshots of real iOS and web apps, user flows and website sections through the Mobbin MCP server, with skills for using them as references when building or redesigning UI.",
+          "source": "mobbin/skills",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "mobile-canvas",
           "description": "View, create, boot, and interact with local iOS simulators and Android emulators from a GitHub Copilot canvas. The plugin also exposes the same device controls to agents through MCP.",
           "source": "Redth/mobile-canvas-ghcp",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "mobile-use",
+          "description": "Observe and interact with explicitly selected real Android devices over authorized USB or paired wireless ADB.",
+          "source": "microsoft/mobile-use:plugins/mobile-use",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -10324,6 +10721,17 @@
           "name": "netlify",
           "description": "Netlify platform skills covering functions, edge functions, blobs, database, identity, image CDN, forms, config, CLI, frameworks, caching, AI Gateway, and deployment — plus the official Netlify MCP server for creating and managing projects, deploys, and environment variables.",
           "source": "netlify/context-and-tools",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "new-relic",
+          "description": "The New Relic plugin connects GitHub Copilot to your New Relic data in VS Code, Copilot CLI, and the Copilot app. Ask in plain language about errors, latency, logs, traces, alerts, deployments, and dashboards, or run NRQL directly. Includes the hosted New Relic MCP server with OAuth sign-in (no API key), four skills (/nrsetup, /nrql, /nrinvestigate, /kafka for consumer lag, partition, broker, and…",
+          "source": "newrelic-partners/Github-Copilot-plugin",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -10442,6 +10850,17 @@
           "mcp": []
         },
         {
+          "name": "outlook-assistant",
+          "description": "Microsoft Outlook email, calendar and contacts for Copilot. 22 MCP tools via Microsoft Graph, with a safety skill, a hook that asks before anything reaches other people, dry-run previews, read-only mode, per-session send limits and recipient allowlists. Works with Outlook.com and Microsoft 365.",
+          "source": "littlebearapps/outlook-assistant:plugins/outlook-assistant",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "partners",
           "description": "Custom agents that have been created by GitHub partners",
           "source": "bundled",
@@ -10511,6 +10930,17 @@
           "name": "postgres-skills",
           "description": "Expert PostgreSQL guidance and live database tools for Postgres anywhere, including local, self-hosted, containers, on-premises, AWS, Google Cloud, Azure Database for PostgreSQL, and Azure HorizonDB. Covers indexing, vector search and RAG, JSONB, partitioning, security, replication, and knowledge graphs with connection-aware guidance.",
           "source": "microsoft/postgres-skills:plugin",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "postman",
+          "description": "Work with Postman from your agent: bootstrap a repo's Postman setup, mock an API before it's implemented, run collection and governance checks in CI, monitor a live endpoint, deploy and debug Postman Flows, and publish generated API documentation.",
+          "source": "postmanlabs/postman-plugin:agent-plugin",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -10871,6 +11301,17 @@
           "mcp": []
         },
         {
+          "name": "speckit-companion",
+          "description": "A live board of every spec in your repo, next to the chat: each spec's specify → plan → tasks → implement pipeline, its documents, task progress and run history, and a button that runs the next step. Works with stock Spec Kit and with SpecKit Companion.",
+          "source": "alfredoperez/speckit-companion:apps/copilot-canvas",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "stacked-prs",
           "description": "Split an existing large branch into smaller stacked PRs on GitHub, Azure DevOps or GitLab, and manage the branches as PRs are merged.",
           "source": "BaronKhan/stacked-prs",
@@ -10948,6 +11389,17 @@
           "mcp": []
         },
         {
+          "name": "telegram-bot-ui",
+          "description": "UI/UX skill that makes Telegram bots look and feel like real products: messages, keyboards, buttons, navigation, streaming AI replies with Stop, HTML widgets, premium emoji, channel publishing and agent-operated bots. Updated with every new Bot API release.",
+          "source": "hlibsuslov/telegram-bot-ui",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "testing-automation",
           "description": "Comprehensive collection for writing tests, test automation, and test-driven development including unit tests, integration tests, and end-to-end testing strategies.",
           "source": "bundled",
@@ -11014,8 +11466,19 @@
           "mcp": []
         },
         {
+          "name": "tooljet",
+          "description": "Build and edit ToolJet internal tools, dashboards and business applications using an existing ToolJet MCP connection and the maintained app-builder skill.",
+          "source": "ToolJet/tooljet-mcp",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
           "name": "typescript",
-          "description": "Skills from the TypeScript team for coding agents working with TypeScript, JavaScript, and Node.js. Covers complex TypeScript tasks like upgrades, project setup, strictness, ESM migration, declaration publishing, builds, project validation, and dependency security.",
+          "description": "Skills from the TypeScript team for coding agents working with TypeScript, JavaScript, and Node.js, including project setup, strictness, build references, declaration publishing, and TypeScript upgrades.",
           "source": "microsoft/typescript-skills:plugins/typescript",
           "status": "available",
           "skills": [],
@@ -11026,7 +11489,7 @@
         },
         {
           "name": "typescript-mcp-development",
-          "description": "Complete toolkit for building Model Context Protocol (MCP) servers in TypeScript/Node.js using the official SDK. Includes instructions for best practices, a prompt for generating servers, and an expert chat mode for guidance.",
+          "description": "Build Model Context Protocol (MCP) servers in TypeScript with the official MCP TypeScript SDK 2.x. The plugin includes a skill that generates a server project and an expert agent for guidance.",
           "source": "bundled",
           "status": "available",
           "skills": [],
@@ -11203,7 +11666,7 @@
         {
           "name": "winui",
           "description": "Agents and skills for WinUI 3 app development. Create new WinUI 3 desktop apps, convert from other frameworks (WPF, WinForms, Electron, Tauri, Flutter) to WinUI 3, or add features to existing WinUI 3 applications. Includes MSIX packaging, code signing, UI automation testing, and Windows App SDK guidance.",
-          "source": "microsoft/win-dev-skills:plugins/winui/agent-plugin",
+          "source": "microsoft/WinAppCli:plugins/winui/agent-plugin",
           "status": "available",
           "skills": [],
           "agents": [],
@@ -11226,6 +11689,17 @@
           "name": "work-hub",
           "description": "Generic cross-repo command center canvas for GitHub Copilot with onboarding, focus planning, repo health, work signals, and session cleanup.",
           "source": "bundled",
+          "status": "available",
+          "skills": [],
+          "agents": [],
+          "commands": [],
+          "hooks": [],
+          "mcp": []
+        },
+        {
+          "name": "wraith",
+          "description": "Skills and agents for data and infrastructure engineering on GCP: dbt on BigQuery, ODCS data contracts, Cloud Run and Terraform. Reviews data and infrastructure plans before anyone builds them and writes schema-valid data contracts.",
+          "source": "wraith-proxy/wraith-skills:plugin",
           "status": "available",
           "skills": [],
           "agents": [],
