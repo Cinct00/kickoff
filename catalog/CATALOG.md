@@ -1,6 +1,6 @@
 # Catalog
 
-Generated 2026-11-02 by `python3 scripts/toolkit.py catalog`. Do not edit by hand.
+Generated 2026-12-07 by `python3 scripts/toolkit.py catalog`. Do not edit by hand.
 
 Status: **own** = in this repo · **active** = in your profile (`toolkit.json` → `upstream.profile`) · available = installable from that marketplace.
 
@@ -17,6 +17,7 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `doc-coauthor` | **own** | 1 | 3 | 0 | — | — | Three-stage document co-authoring (context, draft, reader-simulation review) with isolated sub-agents. For RFCs, PRDs, decision docs, architecture specs and pr… |
 | `engineering-craft` | **own** | 11 | 0 | 0 | — | — | Judgment skills for software work: understanding the problem, scoping, implementing, exploring code, architecture, debugging, testing, reviewing, refactoring,… |
 | `kickoff` | **own** | 3 | 1 | 0 | SessionStart, Stop | — | The router. Classifies a task, loads the right skills, agents and plugin commands on whatever platform you are on, checks the catalog for gaps and existing plu… |
+| `local-first` | **own** | 0 | 0 | 0 | PreToolUse | — | Local-first lookups: a PreToolUse hook that stops MCP, WebFetch and curl/gh calls from fetching remote code or docs that already exist on disk (local clones, i… |
 | `thinking-tools` | **own** | 10 | 0 | 0 | — | — | Reasoning skills: first principles, systems thinking, probabilistic thinking, decisions, creativity, maths, scientific method, evaluating information and resea… |
 
 ## claude-plugins-official
@@ -27,7 +28,7 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 |---|---|---|---|---|---|---|---|
 | `claude-code-setup` | **active** | 1 | 0 | 0 | — | — | Analyze codebases and recommend tailored Claude Code automations such as hooks, skills, MCP servers, and subagents. |
 | `claude-md-management` | **active** | 1 | 0 | 1 | — | — | Tools to maintain and improve CLAUDE.md files - audit quality, capture session learnings, and keep project memory current. |
-| `claude-security` | **active** | 1 | 9 | 0 | PermissionRequest, PostToolUse, PostToolUseFailure, UserPromptExpansion | — | Deep vulnerability scanning of your own code, run entirely inside your Claude Code session at a chosen effort tier, with every finding challenged before it is… |
+| `claude-security` | **active** | 6 | 17 | 0 | PermissionRequest, PostToolUse, PostToolUseFailure, PreToolUse, UserPromptExpansion | — | Find and fix vulnerabilities before attackers exploit them. A team of agents maps your code, hunts for exploitable flaws and challenges every finding, so you s… |
 | `code-modernization` | **active** | 0 | 8 | 13 | PostToolUseFailure, SessionStart, Stop, StopFailure, UserPromptSubmit | — | Guided modernization for any legacy codebase: start with /modernize, get an assessment, an interactive map, the business rules mined from the code, and a plan… |
 | `code-review` | **active** | 0 | 0 | 1 | — | — | Automated code review for pull requests using multiple specialized agents with confidence-based scoring to filter false positives |
 | `code-simplifier` | **active** | 0 | 1 | 0 | — | — | Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality. Focuses on recently modified code. |
@@ -50,7 +51,6 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `aikido` | available | 0 | 0 | 0 | — | — | Aikido Security scanning for Claude Code — SAST, secrets, and IaC vulnerability detection powered by the Aikido MCP server. |
 | `airtable` | available | 0 | 0 | 0 | — | — | Airtable is the database and operations layer for your agents — whether running product, marketing, sales, ops, HR, or a custom business app. It combines struc… |
 | `airwallex-agentos` | available | 0 | 0 | 0 | — | — | Bring Airwallex's global financial infrastructure to Claude. Orchestrate actions across your account in plain language, e.g., set up invoices from a PO, onboar… |
-| `airwallex-dev` | available | 0 | 0 | 0 | — | — | Build Airwallex payment integrations in your own codebase. Generates the checkout, card-element, onboarding, and subscription-billing code for an Airwallex int… |
 | `aiven` | available | 0 | 0 | 0 | — | — | Easily deploy managed PostgreSQL (pg), Kafka, OpenSearch, Clickhouse and other databases, streaming and apps. Free tier available, up and running in minutes. |
 | `alloydb` | available | 0 | 0 | 0 | — | — | Create, connect, and interact with an AlloyDB for PostgreSQL database and data. |
 | `alloydb-omni` | available | 0 | 0 | 0 | — | — | Create, connect, and interact with an AlloyDB Omni database and data. |
@@ -97,6 +97,7 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `carta-investors` | available | 0 | 0 | 0 | — | — | Carta Investors plugin — skills for querying investor data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via t… |
 | `catalyst-by-zoho` | available | 0 | 0 | 0 | — | — | Official Claude Code plugin for Catalyst by Zoho — full-stack serverless cloud platform. With Skills that covers all services, SDKs, CLI, architecture patterns… |
 | `cds-mcp` | available | 0 | 0 | 0 | — | — | AI-assisted development of SAP Cloud Application Programming Model (CAP) projects. Search CDS models and CAP documentation. |
+| `champion-kit` | available | 7 | 1 | 0 | — | — | Help Claude Code champions run hackathons and office hours, find patterns worth sharing, help teammates climb the steps of AI adoption, and write a shareable A… |
 | `chrome-devtools-mcp` | available | 0 | 0 | 0 | — | — | Control and inspect a live Chrome browser from your coding agent. Record performance traces, analyze network requests, check console messages with source-mappe… |
 | `chronograph-gp` | available | 0 | 0 | 0 | — | — | Portfolio monitoring, valuations and analytics for private-capital GP teams using the Chronograph connector: portfolio-company one-pagers, fund quarterly revie… |
 | `chronograph-lp` | available | 0 | 0 | 0 | — | — | Portfolio monitoring and analytics for private-capital LP teams using the Chronograph connector: cashflow forecasting, commitment pacing, look-through exposure… |
@@ -118,7 +119,6 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `commit-commands` | available | 0 | 0 | 3 | — | — | Commands for git commit workflows including commit, push, and PR creation |
 | `confidence` | available | 0 | 0 | 0 | — | — | Access Confidence feature flags, experiments, and migration tools directly from Claude Code. |
 | `context7` | available | 0 | 0 | 0 | — | context7 | Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node… |
-| `convex` | available | 0 | 0 | 0 | — | — | Official Convex plugin for Claude Code with bundled Convex skills, the convex-expert subagent for code-writing, a runtime-error monitor, and MCP access for bac… |
 | `crowdsec` | available | 0 | 0 | 0 | — | — | Operational skill for installing, configuring, operating, and debugging CrowdSec (cscli, LAPI/CAPI, hub, bouncers, WAF/AppSec) across bare-metal, Docker, and K… |
 | `crowdstrike-falcon-foundry` | available | 0 | 0 | 0 | — | — | CrowdStrike Falcon Foundry development skills for building cybersecurity applications on the Falcon platform. Includes UI development, collections, functions,… |
 | `crowdstrike-falcon-fusion` | available | 0 | 0 | 0 | — | — | CrowdStrike Falcon Fusion skills for authoring, deploying, and executing Fusion workflows. Includes live action discovery, YAML authoring with schema validatio… |
@@ -276,9 +276,9 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `salesforce-development` | available | 0 | 0 | 0 | — | — | Build Salesforce apps and agents using these core building blocks: metadata, Apex, deploy/retrieve, security, reporting, and generated installed-versus-availab… |
 | `sanity` | available | 0 | 0 | 0 | — | — | Sanity content platform integration with MCP server, agent skills, and slash commands. Query and author content, build and optimize GROQ queries, design schema… |
 | `sap-cds-mcp` | available | 0 | 0 | 0 | — | — | AI-assisted development of SAP Cloud Application Programming Model (CAP) projects. Search CDS models and CAP documentation. |
-| `sap-fiori-mcp-server` | available | 0 | 0 | 0 | — | — | MCP server for SAP Fiori development tools for Claude Code. Build and modify SAP Fiori applications with AI assistance. |
 | `sap-hana-cli` | available | 0 | 0 | 0 | — | — | 150+ SAP HANA database tools for AI assistants. Query tables, import/export data, profile data quality, compare schemas, manage backups, monitor performance, a… |
 | `sap-mdk-server` | available | 0 | 0 | 0 | — | — | MCP server for SAP Mobile Development Kit (MDK). Build and modify MDK applications with AI assistance — schema lookups, action validation, rule editing, and pr… |
+| `sap-ux-fiori-tools` | available | 0 | 0 | 0 | — | — | MCP server and skills for SAP Fiori development. Build, modify, and test SAP Fiori Elements applications with AI assistance. |
 | `save-to-spotify` | available | 0 | 0 | 0 | — | — | Create polished audio episodes with TTS narration, rich timelines, cover images, and save them to Spotify via the save-to-spotify CLI. |
 | `scandit-sdk` | available | 0 | 0 | 0 | — | — | AI agent skills for integrating the Scandit Data Capture SDK — product selection, documentation, and implementation guides for barcode scanning, ID capture, an… |
 | `semgrep` | available | 0 | 0 | 0 | — | — | Semgrep catches security vulnerabilities in real-time and guides Claude to write secure code from the start. |
@@ -312,6 +312,7 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `teamcity-cli` | available | 0 | 0 | 0 | — | — | Agent skill for interacting with TeamCity CI/CD using the teamcity CLI. Enables Claude to explore builds, view logs, start jobs, manage queues, agents, and mor… |
 | `telegram` | available | 2 | 0 | 0 | — | telegram | Telegram messaging bridge with built-in access control. Manage pairing, allowlists, and policy via /telegram:access. |
 | `terraform` | available | 0 | 0 | 0 | — | terraform | The Terraform MCP Server provides seamless integration with Terraform ecosystem, enabling advanced automation and interaction capabilities for Infrastructure a… |
+| `theme-examples` | available | 0 | 0 | 0 | — | — | An example plugin to read, copy and change: thirty-eight animated backdrops behind the chat in the Claude desktop app, with frosted-glass panels, one per proje… |
 | `togetherai-skills` | available | 0 | 0 | 0 | — | — | Agent Skills for Together AI platform — inference, training, embeddings, audio, video, images, function calling, and infrastructure. Covers serverless chat com… |
 | `twilio-developer-kit` | available | 0 | 0 | 0 | — | — | Twilio Skills provide procedural knowledge for AI coding agents — which APIs to use, in what order, and what to avoid. Covers SMS, Voice, WhatsApp, Verify, Sen… |
 | `typescript-lsp` | available | 0 | 0 | 0 | — | — | TypeScript/JavaScript language server for enhanced code intelligence |
@@ -332,6 +333,7 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `wingspan` | available | 0 | 0 | 0 | — | — | Ask Claude about the contractors you pay through Wingspan, what you owe them, and what is holding up a payment, then onboard contractors and log payments as dr… |
 | `wix` | available | 0 | 0 | 0 | — | — | Build, manage, and deploy Wix sites and apps. CLI development skills for dashboard extensions, backend APIs, site widgets, and service plugins with the Wix Des… |
 | `workos` | available | 0 | 0 | 0 | — | — | WorkOS integration skills for AuthKit, SSO, Directory Sync, RBAC, Vault, Audit Logs, migrations, and API references. |
+| `xcode` | available | 0 | 0 | 0 | — | — | Work with Xcode projects from Claude Code: build, run, and test schemes, render SwiftUI previews, drive simulators and devices, read build logs and diagnostics… |
 | `youdotcom-agent-skills` | available | 0 | 0 | 0 | — | — | You.com agent skills for web search, research with citations, and content extraction. Guided integrations for Vercel AI SDK, Claude Agent SDK, OpenAI Agents SD… |
 | `zapier` | available | 0 | 0 | 0 | — | — | Connect 8,000+ apps to your AI workflow. Discover, enable, and execute Zapier actions directly from your client. |
 | `zilliz` | available | 0 | 0 | 0 | — | — | Zilliz Cloud management plugin with 14 skills covering cluster lifecycle, collection schema, vector search, index tuning, bulk import, RBAC, backups, and monit… |
@@ -450,7 +452,7 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `servicenow-sdk` | available | 0 | 0 | 0 | — | — | Create, edit, and deploy ServiceNow applications with the Fluent SDK effortlessly through Claude. Helps developers build, extend, and manage ServiceNow applica… |
 | `signoz` | available | 0 | 0 | 0 | — | — | Official SigNoz plugin for MCP setup, docs, queries, dashboards, and alerts |
 | `slack-by-salesforce` | available | 2 | 0 | 5 | — | slack | Slack integration for searching messages, sending communications, managing canvases, and more |
-| `small-business` | available | 44 | 0 | 0 | — | airwallex-agentos, apollo-io, atlassian-rovo, canva, clay, docusign, emergent, expensify, gmail, google-calendar, google-drive, gusto, hubspot, intuit-mailchimp, intuit-quickbooks, monday-com, myob, notion, paypal, ramp, ringex-chat, shopify, slack, square, stripe, tiktok, trello, wix, xero, zapier, zoho-books, zoho-crm, zoho-desk, zoho-projects, zoom | Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touche… |
+| `small-business` | available | 44 | 0 | 0 | — | airwallex, apollo-io, atlassian, canva, clay, docusign, emergent, expensify, gmail, google-calendar, google-drive, gusto, hubspot, intuit-mailchimp, intuit-quickbooks, monday-com, myob, notion, paypal, ramp, ringex-chat, shopify, slack, square, stripe, tiktok, trello, wix, xero, zapier, zoho-books, zoho-crm, zoho-desk, zoho-projects, zoom | Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touche… |
 | `sp-global` | available | 0 | 0 | 0 | — | — | S&P Global - Financial data and analytics skills including company tearsheets, earnings previews, and transaction summaries |
 | `stackhawk-api` | available | 0 | 0 | 0 | — | — | Query the StackHawk platform API for security posture reporting, findings analysis, and app management. Guides agents through authentication, data retrieval, a… |
 | `stackhawk-hawkscan` | available | 0 | 0 | 0 | — | — | Configure, run, and interpret HawkScan DAST results. Generates stackhawk.yml configs, runs scans via CLI or Docker, and transforms security findings into prior… |
@@ -563,12 +565,17 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `accessibility-agents` | available | 0 | 0 | 0 | — | — | WCAG 2.2 AA enforcement as Agent Skills: six router skills that dispatch accessibility specialists for web, document, markdown, desktop and GitHub work, hooks… |
 | `accessibility-kanban` | available | 0 | 0 | 0 | — | — | Kanban board to manage accessibility issues, allow you to plan, track, and complete remediation work. |
 | `acreadiness-cockpit` | available | 0 | 0 | 0 | — | — | Drive Microsoft AgentRC from Copilot chat: assess AI readiness, generate Copilot instructions (flat or nested with applyTo globs for monorepos), and manage pol… |
+| `adobe-after-effects` | available | 0 | 0 | 0 | — | — | Adobe After Effects scripting and expressions, CEP and UXP panels, C++ SDK plugins, MCP and command-line automation, and renders through the render queue, aere… |
+| `adobe-illustrator` | available | 0 | 0 | 0 | — | — | Adobe Illustrator scripting, extension and plug-in development, MCP and command-line automation, and Creative Cloud asset management, led by an expert technica… |
 | `agent-council` | available | 0 | 0 | 0 | — | — | A runtime-portable 5-agent quality gate that adjudicates text artifacts before they ship. Five role-conditioned LLM deliberators run a 2-round async protocol w… |
 | `agent-radar` | available | 0 | 0 | 0 | — | — | See a live map of the Copilot agents on your computer, their sub-agents, their commands, and where their data goes. |
+| `agent-session-board` | available | 0 | 0 | 0 | — | — | Supervise several Copilot sessions working one GitHub repository: a decision queue, progress by label track, merge-gate status for every PR, hourly and daily m… |
 | `agentcouncil` | available | 0 | 0 | 0 | — | — | Multi-model council for Copilot CLI: three subagents on different model families (Anthropic, OpenAI, Google) answer independently, then build on each other or… |
+| `agentvfx` | available | 0 | 0 | 0 | — | — | Music-reactive VFX clips directed by an agent: 42 templates, 231 presets, 12 palettes and 945 knobs (68,326,335 combinations), rendered locally with WebGL2. |
 | `ai-credits-breakdown` | available | 0 | 0 | 0 | — | — | See exactly where your own GitHub Copilot AI credits go: dollars by day, repository, model, call type and prompt-cache state, built privately on your computer… |
 | `ai-ready` | available | 0 | 0 | 0 | — | — | Analyze any repository and generate AI-ready configuration — AGENTS.md, copilot-instructions.md, CI workflows, issue templates, and more. Mines your PR review… |
 | `ai-team-orchestration` | available | 0 | 0 | 0 | — | — | Run a lightweight, role-separated AI development team with flexible tools, developer-selected models, proportionate planning, and optional QA. |
+| `aks-skills` | available | 0 | 0 | 0 | — | — | AKS operational skills for troubleshooting, advanced cost-efficiency analysis, known issues, GPU inference, and packet capture. |
 | `anarlog` | available | 0 | 0 | 0 | — | — | Query Anarlog meetings locally, or connect through OAuth to read opted-in Cloud snapshots. |
 | `apify` | available | 0 | 0 | 0 | — | — | Helps devs extract data from any website with thousands of trusted scrapers, crawlers, and automations from Apify Store. Integrate ready-made Actors to access… |
 | `apng-studio` | available | 0 | 0 | 0 | — | — | Interactive GitHub Copilot app canvas extension for building Animated PNG (APNG) files from frames. Draw or upload frames, tune per-frame timing and compositin… |
@@ -581,10 +588,16 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `aws-cloud-development` | available | 0 | 0 | 0 | — | — | Comprehensive AWS cloud development tools including Infrastructure as Code, serverless functions, architecture patterns, and cost optimization for building sca… |
 | `aws-core` | available | 0 | 0 | 0 | — | — | Build, deploy, and operate applications on AWS. Skills for infrastructure as code (CDK, CloudFormation), core services (Lambda, API Gateway, Step Functions, EC… |
 | `azure` | available | 0 | 0 | 0 | — | — | Microsoft Azure MCP and Skills integration for cloud resource management, deployments, and Azure services. Manage your Azure infrastructure, monitor applicatio… |
+| `azure-advisor` | available | 0 | 0 | 0 | — | — | Azure Advisor recommendations, service-retirement impact, and customer-ready remediation guidance. |
+| `azure-app-platform` | available | 0 | 0 | 0 | — | — | Create or assemble an Azure App Platform app centered on ACA Sandboxes in a Copilot canvas, then trace and operate it through an evidence-backed App Map. Inclu… |
 | `azure-cloud-development` | available | 0 | 0 | 0 | — | — | Comprehensive Azure cloud development tools including Infrastructure as Code, serverless functions, architecture patterns, and cost optimization for building s… |
+| `azure-cost` | available | 0 | 0 | 0 | — | — | Azure cost analysis, estimation, optimization, and governance workflows backed by Azure Resource Manager MCP. |
 | `azure-cost-health-check` | available | 0 | 0 | 0 | — | — | Read-only Azure cost, forecasts, budget alerts, Advisor recommendations, and AI billing analysis in a Copilot canvas. |
 | `azure-functions` | available | 0 | 0 | 0 | — | — | Create, edit, modernize, review, run, deploy, and monitor Azure Function Apps in a Copilot canvas, with optional AI help. Includes official function templates,… |
 | `azure-functions-hosted-skills` | available | 0 | 0 | 0 | — | — | Build, run, and debug Azure Functions Hosted Skills locally or invoke supported functions in an existing Function App from a Copilot canvas. |
+| `azure-kusto-graph-skills` | available | 0 | 0 | 0 | — | — | Kusto graph analysis, IRQL security hunting pipelines, and graph visualization skills for Azure Data Explorer. |
+| `azure-local-skills` | available | 0 | 0 | 0 | — | — | Azure Local skills covering standard deployments (Azure Stack HCI, 1-16 node hyperconverged, rack-aware clusters) and multi-rack (rack scale) deployments built… |
+| `azure-observability` | available | 0 | 0 | 0 | — | — | Guide read-only Azure web/API and Foundry-agent troubleshooting, approved fixes, and evidence-based recovery validation. |
 | `azure-resiliency-agent` | available | 0 | 0 | 0 | — | — | Validate Azure application architectures and infrastructure-as-code for resiliency gaps, generate new resilient templates, and review existing templates. |
 | `azure-resources-query` | available | 0 | 0 | 0 | — | — | Browse Azure resources through read-only Resource Graph queries with explicit subscription selection in a Copilot canvas. |
 | `azure-sre-agent` | available | 0 | 0 | 0 | — | — | Investigate failing Azure apps with your existing Azure SRE Agent through an interactive Copilot canvas. Review investigation threads and incident evidence, an… |
@@ -595,6 +608,7 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `blea` | available | 0 | 0 | 0 | — | — | Safe, agent-first Bluetooth Low Energy diagnostics with portable evidence capture/diff/replay and guarded writes through a Skill, CLI, and local MCP server. |
 | `bootui` | available | 0 | 0 | 0 | — | — | Diagnose running Spring Boot and Quarkus applications with BootUI. Includes a setup and troubleshooting skill plus a local MCP connection for runtime diagnosti… |
 | `brainmaxxing` | available | 0 | 0 | 0 | — | — | Codebase-grounded concept-mastery quizzes with an interactive BrainMax Canvas dashboard. |
+| `bulkhead` | available | 0 | 0 | 0 | — | — | Guards for a machine where many Copilot CLI, Claude Code, Codex and other agent sessions run at once. Before a shell command runs, it blocks name-based kills o… |
 | `cache-stats` | available | 0 | 0 | 0 | — | — | Shows live prompt-cache reuse, expiry, token composition, and AI Credit cost for the current GitHub Copilot session without making model calls. |
 | `canvas-authoring` | available | 0 | 0 | 0 | — | — | Toolkit setup and Azure or counter starters for the host’s native `create-canvas` skill; skill-only, not a canvas extension. Includes prebuilt packages and gui… |
 | `cast-imaging` | available | 0 | 0 | 0 | — | — | A comprehensive collection of specialized agents for software analysis, impact assessment, structural quality advisories, and architectural review using CAST I… |
@@ -609,11 +623,12 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `cockroachdb` | available | 0 | 0 | 0 | — | — | Connect GitHub Copilot to your CockroachDB clusters: run and explore SQL through MCP, with DBA/Developer/Operator agents, CockroachDB best-practice skills, and… |
 | `color-orb` | available | 0 | 0 | 0 | — | — | A visual orb that users can ask the agent to recolor while showing a live activity log in the canvas. |
 | `connector-namespaces` | available | 0 | 0 | 0 | — | — | Interactive GitHub Copilot canvas for discovering, connecting, and managing hosted MCP servers from an Azure Connector Namespace. |
-| `containers` | available | 0 | 0 | 0 | — | — | Browse and operate local Docker containers and images in a Copilot canvas. Follow logs, watch resource usage, browse files, inspect image layers, and recover D… |
+| `containers` | available | 0 | 0 | 0 | — | — | Manage Docker and Podman containers, images, and Compose apps in one Copilot canvas. Follow live logs, monitor resource usage, inspect files and image layers,… |
 | `context-engineering` | available | 0 | 0 | 0 | — | — | Tools and techniques for maximizing GitHub Copilot effectiveness through better context management. Includes guidelines for structuring code, an agent for plan… |
 | `context-matic` | available | 0 | 0 | 0 | — | context-matic | Coding agents hallucinate APIs. ContextMatic gives them curated, versioned API and SDK docs. Ask your agent to "integrate the payments API" and it guesses — fa… |
 | `convert-to-md` | available | 0 | 0 | 0 | — | — | A collection of Copilot skills that convert common document formats into Markdown so their contents can be accurately analyzed, summarized, searched, or extrac… |
 | `copilot-goal-skill` | available | 0 | 0 | 0 | — | — | Goal-driven task orchestration with independent verification. Interviews the user to define a clear goal, then loops between a Builder subagent (does the work)… |
+| `copilot-kubuntu-desktop-kit` | available | 0 | 0 | 0 | — | — | Unofficial Copilot CLI integration for Kubuntu/KDE Wayland, with six focused skills, four agents, and opt-in portal-based desktop control using the existing co… |
 | `copilot-sdk` | available | 0 | 0 | 0 | — | — | Build applications with the Microsoft Copilot SDK, transitioning from GitHub Copilot SDK, across multiple programming languages. Includes instructions for C#,… |
 | `copilot-session-dj` | available | 0 | 0 | 0 | — | — | A playful, local Strudel soundtrack for the current GitHub Copilot session and its subagents. Includes an English/Japanese DJ Canvas, three synth-only presets,… |
 | `crowdstrike-charlotte-ai-agentworks` | available | 0 | 0 | 0 | — | — | CrowdStrike Charlotte AI AgentWorks skills for creating, managing, and invoking AI agents via external Falcon API Gateway endpoints. Includes agent lifecycle m… |
@@ -624,35 +639,45 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `datadog` | available | 0 | 0 | 0 | — | — | Use Datadog directly in Copilot / VS Code through a preconfigured Datadog MCP server. Query logs, metrics, traces, dashboards, and more through natural convers… |
 | `dataverse` | available | 0 | 0 | 0 | — | — | Microsoft Dataverse plugin for coding agents, covering record CRUD, bulk data operations, advanced queries, schema and metadata, administration, security, envi… |
 | `dataverse-sdk-for-python` | available | 0 | 0 | 0 | — | — | Comprehensive collection for building production-ready Python integrations with Microsoft Dataverse. Includes official documentation, best practices, advanced… |
+| `demotivational-calendar` | available | 0 | 0 | 0 | — | — | A date-aware demotivational calendar canvas with an original daily letdown for every month and day. |
 | `dependabot-triage` | available | 0 | 0 | 0 | — | — | Triage Dependabot alerts and recommend safe, evidence-based dependency updates. |
 | `devops-oncall` | available | 0 | 0 | 0 | — | — | A focused set of prompts, instructions, and a chat mode to help triage incidents and respond quickly with DevOps tools and Azure resources. |
 | `diagram-viewer` | available | 0 | 0 | 0 | — | — | Render diagrams, click nodes to drill down, and view agent-generated explanations directly in the canvas. |
+| `docspring` | available | 0 | 0 | 0 | — | — | Fill PDF and Word templates, generate PDFs from HTML templates and collect e-signatures with DocSpring. Eight skills (PDF, HTML and Word templates, page design… |
 | `dotnet` | available | 0 | 0 | 0 | — | — | C# language server (LSP) integration for coding agents and high-level .NET development skills. |
 | `dotnet-diag` | available | 0 | 0 | 0 | — | — | Skills for .NET performance investigations, debugging, and incident analysis. |
 | `dotnet-test` | available | 0 | 0 | 0 | — | — | Skills for running, generating, analyzing, and improving .NET tests: test execution, filtering, platform detection, coverage, testability, and MSTest workflows. |
 | `doublecheck` | available | 0 | 0 | 0 | — | — | Three-layer verification pipeline for AI output. Extracts claims, finds sources, and flags hallucination risks so humans can verify before acting. |
 | `draw` | available | 0 | 0 | 0 | — | — | Draw simple diagrams in a Copilot canvas: shapes, arrows that stay attached, text and a freehand pen. Copilot can read, create and edit the same drawing, tidy… |
+| `e2e` | available | 0 | 0 | 0 | — | — | Write, run, and debug end-to-end tests for web and mobile apps with e2e, the open source agentic test runner. |
+| `easybrandkit` | available | 0 | 0 | 0 | — | — | Gets a product's real brand from its website before the agent designs anything for it. It opens the site in the Chrome, Chromium, Edge or Brave you already hav… |
 | `edge-ai-tasks` | available | 0 | 0 | 0 | — | — | Task Researcher and Task Planner for intermediate to expert users and large codebases - Brought to you by microsoft/edge-ai |
 | `edit-tutorial` | available | 0 | 0 | 0 | — | — | Turn the code edits Copilot made in your session into an interactive lesson: a step-by-step walkthrough of each change with before/after views and quizzes, the… |
 | `elasticsearch` | available | 0 | 0 | 0 | — | — | Official Elastic plugin for GitHub Copilot — translate natural language to ES/QL queries, ingest data, manage Elasticsearch security (authn, authz, audit), and… |
 | `ember` | available | 0 | 0 | 0 | — | — | An AI partner, not a tool. Ember carries fire from person to person — helping humans discover that AI partnership isn't something you learn, it's something you… |
+| `evident-charts` | available | 0 | 0 | 0 | — | — | Helps agents make explanatory charts and critique the ones you share. It checks labels, axes, contrast, and color-blind safety on the rendered chart before you… |
 | `excel-cli` | available | 0 | 0 | 0 | — | — | Let your coding agent work with real Microsoft Excel workbooks from the terminal: formulas, Power Query, PivotTables, charts, and VBA. Same features as Excel M… |
 | `excel-mcp` | available | 0 | 0 | 0 | — | — | Let an AI assistant create and update Microsoft Excel workbooks: work with cells, formulas, Power Query, PivotTables, charts, and VBA in the desktop app. Requi… |
 | `eyeball` | available | 0 | 0 | 0 | — | — | Document analysis with inline source screenshots. When you ask Copilot to analyze a document, Eyeball generates a Word doc where every factual claim includes a… |
 | `fastah-ip-geo-tools` | available | 0 | 0 | 0 | — | — | This plugin is for network operations engineers who wish to tune and publish IP geolocation feeds in RFC 8805 format. It consists of an AI Skill and an associa… |
 | `feedback-themes` | available | 0 | 0 | 0 | — | — | Explore grouped customer feedback signals by impact and drill into a theme to guide product next steps. |
+| `feima-design` | available | 0 | 0 | 0 | — | — | Feima Design (formerly Open Design) makes posters, flyers, social posts, slide decks, landing pages and app prototypes from Copilot, with design systems, autom… |
 | `figma` | available | 0 | 0 | 0 | — | — | Plugin that includes the Figma MCP server and Skills for common workflows. |
 | `flight-map-canvas` | available | 0 | 0 | 0 | — | — | A GitHub Copilot canvas that generates a view where Google Maps can be explored using 3D controls, as if a flight simulator. Agents can send the flight anywher… |
-| `flowstudio-power-automate` | available | 0 | 0 | 0 | — | — | Give your AI agent full visibility into Power Automate cloud flows via the FlowStudio MCP server. Connect, debug, build, monitor health, and govern flows at sc… |
+| `flowstudio-power-automate` | available | 0 | 0 | 0 | — | — | Give your AI agent full visibility into Power Automate cloud flows and Power Apps canvas apps via the FlowStudio MCP server. Connect, debug, build, monitor hea… |
 | `fluentui-blazor` | available | 0 | 0 | 0 | — | fluent-ui-blazor | Build Blazor apps with the Microsoft Fluent UI Blazor library. Bundles the fluentui-blazor skill for correct usage patterns (providers, service registration, i… |
 | `foundation-models` | available | 0 | 0 | 0 | — | — | Helps coding agents write and review Apple Foundation Models code for iOS, macOS, visionOS, and watchOS using the SDK installed on the developer's Mac. It veri… |
 | `foundry-agentic-loop` | available | 0 | 0 | 0 | — | — | Build agentic solutions on Microsoft Foundry, GitHub and Azure. Prototype in an existing Foundry project, or run spec-driven development (SDD): a dynamic workf… |
 | `foundry-hosted-agent-copilotkit` | available | 0 | 0 | 0 | — | foundry, microsoft-learn | Build CopilotKit + AG-UI web apps on Microsoft Foundry hosted agents (Microsoft Agent Framework): wiring, native Foundry primitives, human-in-the-loop approval… |
+| `foundry-iq-skills` | available | 0 | 0 | 0 | — | — | Create and retrieve from a Foundry IQ knowledge base using File, Azure Blob, or ADLS Gen2, then connect an existing Prompt or Hosted Agent. |
 | `frontend-web-dev` | available | 0 | 0 | 0 | — | — | Essential prompts, instructions, and chat modes for modern frontend web development including React, Angular, Vue, TypeScript, and CSS frameworks. |
+| `frontier-tuning` | available | 0 | 0 | 0 | — | — | Create and improve AI agents tailored to your business. Frontier Tuning helps you turn domain expertise into evaluation criteria, measure quality, optimize age… |
+| `frugal` | available | 0 | 0 | 0 | — | — | Before your agent signs up for a paid API, LLM model, cloud service, SaaS plan, domain or anything else that costs money, it checks free tiers, right-sized pla… |
 | `gem-team` | available | 0 | 0 | 0 | — | — | Self-Learning Multi-agent orchestration framework for spec-driven development and automated verification. With smarter tool calling and leaner context. |
 | `gesture-review` | available | 0 | 0 | 0 | — | — | Review pull requests with a live camera feed and approve or reject using thumbs-up/thumbs-down gestures. |
 | `gh-skills-builder` | available | 0 | 0 | 0 | — | — | Design, build, review, and publish GitHub Skills-style exercises with one coordinating agent and five Agent Skills for learner journeys, workflow-backed valida… |
 | `git-ape` | available | 0 | 0 | 0 | — | — | Intelligent agent system for deploying any Azure workload through GitHub Copilot. Provides guided, safe, and validated deployments using ARM templates, with bu… |
+| `git-tag-manager` | available | 0 | 0 | 0 | — | — | Manage local and remote Git tags, create and push release tags, and delete tags with confirmation. |
 | `git-worktree-explorer` | available | 0 | 0 | 0 | — | — | Visualize the active Git repository through worktrees, branches, commits, and optional GitHub pull request context. |
 | `github-copilot-modernization` | available | 0 | 0 | 0 | — | — | Autonomous application modernization using multi-agent orchestration for GitHub Copilot CLI. Supports Java upgrades (8→21, Spring Boot 2.x→3.x), .NET moderniza… |
 | `github-security` | available | 0 | 0 | 0 | — | — | Review your session's changes for vulnerabilities and fix code scanning alerts |
@@ -665,21 +690,32 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `jira-workbench` | available | 0 | 0 | 0 | — | — | A Copilot app canvas that shows any Jira project's full hierarchy (epics, issues and subtasks) and traces each item to its Copilot sessions and GitHub pull req… |
 | `jupyter-notebooks` | available | 0 | 0 | 0 | — | — | Create, edit, run, save, and checkpoint Jupyter notebooks in an interactive Copilot canvas. |
 | `keep-the-why` | available | 0 | 0 | 0 | — | — | Preserves or recovers the reasoning behind a codebase — architectural decisions, rejected alternatives, workarounds, incident learnings, operational constraint… |
+| `keyboard-2048` | available | 0 | 0 | 0 | — | — | Play 2048 in a Copilot canvas with keyboard and touch controls, undo, and session saves. |
+| `kody` | available | 0 | 0 | 0 | — | — | Your agents' cloud for individuals and teams. Search, execute, packages, jobs, credentials, and durable memory through MCP. |
 | `kotlin-mcp-development` | available | 0 | 0 | 0 | — | — | Complete toolkit for building Model Context Protocol (MCP) servers in Kotlin using the official io.modelcontextprotocol:kotlin-sdk library. Includes instructio… |
+| `launch-film` | available | 0 | 0 | 0 | — | — | Makes a 20 to 40 second launch film for a product from its website or App Store page: an MP4 at 1920x1080 with music, using the product's real logo, colors, fo… |
+| `lemlist` | available | 0 | 0 | 0 | — | — | Prospect and run outreach in lemlist from GitHub Copilot: four workflow skills (find B2B leads, build and launch a campaign, report on campaign stats, audit em… |
+| `local-coding` | available | 0 | 0 | 0 | — | — | Experimental. Hand large, mechanical sub-tasks (big reads, log and test triage, and the same edit across many files) from a cloud Copilot CLI session to the on… |
 | `markdstage` | available | 0 | 0 | 0 | — | — | Create, edit, present, and export Markdown slides in a GitHub Copilot Canvas. |
+| `mastercard-developers` | available | 0 | 0 | 0 | — | — | Mastercard Developers plugin to help build integrations with Mastercard APIs, including best practices and the Mastercard Developers MCP server. |
 | `mcp-m365-copilot` | available | 0 | 0 | 0 | — | — | Comprehensive collection for building declarative agents with Model Context Protocol integration for Microsoft 365 Copilot |
 | `megalinter` | available | 0 | 0 | 0 | — | — | Set up, run and fix MegaLinter on any repository: 100+ linters for 69+ languages, 23+ formats and 21+ tooling formats, from CI or locally. |
 | `microsoft-docs` | available | 0 | 0 | 0 | — | — | Access official Microsoft documentation, API references, and code samples for Azure, .NET, Windows, and more. |
 | `microsoft-events` | available | 0 | 0 | 0 | — | — | Connect your project to Microsoft Build and Ignite sessions — discover relevant talks, explore what's new for your stack, and plan next steps from your develop… |
 | `microsoft-foundry` | available | 0 | 0 | 0 | — | — | Skills and interactive Copilot canvas for designing, configuring, testing and deploying agents to Microsoft Foundry. |
+| `mobbin` | available | 0 | 0 | 0 | — | — | Search screenshots of real iOS and web apps, user flows and website sections through the Mobbin MCP server, with skills for using them as references when build… |
 | `mobile-canvas` | available | 0 | 0 | 0 | — | — | View, create, boot, and interact with local iOS simulators and Android emulators from a GitHub Copilot canvas. The plugin also exposes the same device controls… |
+| `mobile-use` | available | 0 | 0 | 0 | — | — | Observe and interact with real Android 11+ devices over USB or paired wireless ADB, and iOS 17+ devices via WebDriverAgent (experimental preview). Supports mul… |
 | `modern-web-guidance` | available | 0 | 0 | 0 | — | — | Modern Web Guidance is an agent skill and CLI tool designed to help AI coding agents build web applications using modern, secure, and high-performance APIs rat… |
 | `modernization-workflow` | available | 0 | 0 | 0 | — | — | Visualize and guide the GitHub Copilot Modernize CLI Assess, Plan, and Execute workflow for .NET, Java, and C++ application repositories. |
 | `modernize-dotnet` | available | 0 | 0 | 0 | — | — | AI-powered .NET modernization and upgrade assistant. Helps upgrade .NET Framework and .NET applications to the latest versions of .NET. |
 | `modernize-java` | available | 0 | 0 | 0 | — | — | GitHub Copilot modernization – Java Upgrade CLI Plugin helps you upgrade Java applications from the command line. It brings intelligent modernization capabilit… |
+| `motherduck` | available | 0 | 0 | 0 | — | — | MotherDuck skills and the MotherDuck MCP server for agents and developers: use the CLI and Guides, explore schemas, write DuckDB SQL, build Dives and Flights,… |
 | `msgraph-developer-skills` | available | 0 | 0 | 0 | — | — | Builds and modernizes Microsoft Graph applications with minimal, purpose-built API clients. The plugin identifies the required Microsoft Graph endpoints and th… |
 | `napkin` | available | 0 | 0 | 0 | — | — | Visual whiteboard collaboration for Copilot CLI. Opens an interactive whiteboard in your browser where you can draw, sketch, and add sticky notes — then share… |
+| `nestjs` | available | 0 | 0 | 0 | — | — | Official NestJS skills for coding agents: start a Nest 12 project, add features, authentication and authorization, databases, tests and production setup, with… |
 | `netlify` | available | 0 | 0 | 0 | — | — | Netlify platform skills covering functions, edge functions, blobs, database, identity, image CDN, forms, config, CLI, frameworks, caching, AI Gateway, and depl… |
+| `new-relic` | available | 0 | 0 | 0 | — | — | The New Relic plugin connects GitHub Copilot to your New Relic data in VS Code, Copilot CLI, and the Copilot app. Ask in plain language about errors, latency,… |
 | `nitrosend` | available | 0 | 0 | 0 | — | — | Prepare and review email campaigns, automation flows, contacts and transactional messages in Nitrosend through its hosted OAuth MCP server. Includes a scoped s… |
 | `noob-mode` | available | 0 | 0 | 0 | — | — | Plain-English translation layer for non-technical Copilot CLI users. Translates every approval prompt, error message, and technical output into clear, jargon-f… |
 | `openapi-to-application-csharp-dotnet` | available | 0 | 0 | 0 | — | — | Generate production-ready .NET applications from OpenAPI specifications. Includes ASP.NET Core project scaffolding, controller generation, entity framework int… |
@@ -690,22 +726,27 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `oracle-to-postgres-migration-expert` | available | 0 | 0 | 0 | — | — | Expert agent for Oracle-to-PostgreSQL application migrations in .NET solutions. Performs code edits, runs commands, and invokes extension tools to migrate .NET… |
 | `orrery` | available | 0 | 0 | 0 | — | — | Architecture and system design diagrams with official AWS, Azure, Google Cloud, Kubernetes and GitHub icons, auto-laid out by ELK and rendered from a YAML spec… |
 | `ospo-sponsorship` | available | 0 | 0 | 0 | — | — | Tools and resources for Open Source Program Offices (OSPOs) to identify, evaluate, and manage sponsorship of open source dependencies through GitHub Sponsors,… |
+| `outlook-assistant` | available | 0 | 0 | 0 | — | — | Microsoft Outlook email, calendar and contacts for Copilot. 22 MCP tools via Microsoft Graph, with a safety skill, a hook that asks before anything reaches oth… |
 | `partners` | available | 0 | 0 | 0 | — | — | Custom agents that have been created by GitHub partners |
 | `pcf-development` | available | 0 | 0 | 0 | — | — | Complete toolkit for developing custom code components using Power Apps Component Framework for model-driven and canvas apps |
 | `phoenix` | available | 0 | 0 | 0 | — | — | Phoenix AI observability skills for LLM application debugging, evaluation, and tracing. Includes CLI debugging tools, LLM evaluation workflows, and OpenInferen… |
 | `php-mcp-development` | available | 0 | 0 | 0 | — | — | Comprehensive resources for building Model Context Protocol servers using the official PHP SDK with attribute-based discovery, including best practices, projec… |
+| `pixelbolt` | available | 0 | 0 | 0 | — | — | Pixel art and sprite animation for agents: sprites, sprite sheets, tiles, icons, effects and short animations from editable JSON recipes, exported as PNG, GIF,… |
 | `pm-skills` | available | 0 | 0 | 0 | — | — | MCP server and 12 skills for product analysis, specification writing, strategy, narrative, and stakeholder alignment. Run competitive analyses, write zero-ques… |
 | `pmx-canvas` | available | 0 | 0 | 0 | — | — | PMX Canvas is a collaborative canvas where you and your AI agent collect evidence, analyze findings, and develop ideas together. Pin material as context for yo… |
 | `postgres-skills` | available | 0 | 0 | 0 | — | — | Expert PostgreSQL guidance and live database tools for Postgres anywhere, including local, self-hosted, containers, on-premises, AWS, Google Cloud, Azure Datab… |
+| `postman` | available | 0 | 0 | 0 | — | — | Work with Postman from your agent: bootstrap a repo's Postman setup, mock an API before it's implemented, run collection and governance checks in CI, monitor a… |
 | `power-apps-code-apps` | available | 0 | 0 | 0 | — | — | Complete toolkit for Power Apps Code Apps development including project scaffolding, development standards, and expert guidance for building code-first applica… |
 | `power-bi-development` | available | 0 | 0 | 0 | — | — | Comprehensive Power BI development resources including data modeling, DAX optimization, performance tuning, visualization design, security best practices, and… |
 | `power-platform-architect` | available | 0 | 0 | 0 | — | — | Solution Architect for the Microsoft Power Platform, turning business requirements into functioning Power Platform solution architectures. |
 | `power-platform-mcp-connector-development` | available | 0 | 0 | 0 | — | — | Complete toolkit for developing Power Platform custom connectors with Model Context Protocol integration for Microsoft Copilot Studio |
 | `pr-artifact-explorer` | available | 0 | 0 | 0 | — | — | Navigate pull requests and workflow runs (including scheduled and manual runs without a PR) and securely explore GitHub Actions artifacts, including test resul… |
 | `pr-review` | available | 0 | 0 | 0 | — | — | Review GitHub pull requests in a read-only canvas with AI-grouped changes, expandable diffs, and questions scoped to groups, files, or hunks. |
+| `preview-lab` | available | 0 | 0 | 0 | — | — | The agent screenshots the screens it changed and opens them in a local review page. You approve each screen or mark areas to change, and the feedback goes back… |
 | `project-documenter` | available | 0 | 0 | 0 | — | — | Generate professional project documentation with draw.io architecture diagrams and Word (.docx) output with embedded images. Automatically discovers any projec… |
 | `project-planning` | available | 0 | 0 | 0 | — | — | Tools and guidance for software project planning, feature breakdown, epic management, implementation planning, and task organization for development teams. |
 | `python-mcp-development` | available | 0 | 0 | 0 | — | — | Build Model Context Protocol (MCP) servers in Python with the official MCP Python SDK v2 (MCPServer). Includes a skill that generates a server project and an e… |
+| `qodo` | available | 0 | 0 | 0 | — | — | Qodo setup, code intelligence, and review workflows. |
 | `radius` | available | 0 | 0 | 0 | — | — | Model, visualize, and deploy applications with Radius from the GitHub Copilot app and CLI. |
 | `rayfin` | available | 0 | 0 | 0 | — | — | Getting-started router skill for Rayfin - scaffold a new app with the Rayfin CLI, then use the version-locked skill installed in the project. |
 | `react18-upgrade` | available | 0 | 0 | 0 | — | — | Enterprise React 18 migration toolkit with specialized agents and skills for upgrading React 16/17 class-component codebases to React 18.3.1. Includes auditor,… |
@@ -713,15 +754,17 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `release-notes-showcase` | available | 0 | 0 | 0 | — | — | Compose and refine launch-ready release notes with contributor callouts and export-friendly output. |
 | `remotion` | available | 0 | 0 | 0 | — | — | Make videos agentically. |
 | `repo-actions-hub` | available | 0 | 0 | 0 | — | — | Browse repository GitHub Actions workflows, inspect recent runs, and trigger manual workflow_dispatch runs from a Copilot canvas. |
-| `rhost` | available | 0 | 0 | 0 | — | — | Use an installed rhost CLI to run ordinary commands on SSH-reachable Linux hosts with local-like stdin, output, and exit behavior. |
+| `rhost` | available | 0 | 0 | 0 | — | — | Operate SSH-reachable Linux hosts from coding agents via the rhost CLI or stdio MCP tools over standard OpenSSH. |
 | `roundup` | available | 0 | 0 | 0 | — | — | Self-configuring status briefing generator. Learns your communication style from examples, discovers your data sources, and produces draft updates for any audi… |
 | `ruby-mcp-development` | available | 0 | 0 | 0 | — | — | Complete toolkit for building Model Context Protocol servers in Ruby using the official MCP Ruby SDK gem with Rails integration support. |
 | `rug-agentic-workflow` | available | 0 | 0 | 0 | — | — | Three-agent workflow for orchestrated software delivery with an orchestrator plus implementation and QA subagents. |
 | `rust-mcp-development` | available | 0 | 0 | 0 | — | — | Build high-performance Model Context Protocol servers in Rust using the official rmcp SDK with async/await, procedural macros, and type-safe implementations. |
 | `salesforce-development` | available | 0 | 0 | 0 | — | — | Complete Salesforce agentic development environment covering Apex & Triggers, Flow automation, Lightning Web Components, Aura components, and Visualforce pages. |
 | `sap-ux-fiori-tools` | available | 0 | 0 | 0 | — | — | MCP server and skills for SAP Fiori development. Helps AI coding assistants build, modify, and test SAP Fiori Elements applications connected to CAP or ABAP OD… |
+| `searchplus` | available | 0 | 0 | 0 | — | — | Deep-research and verification skill: every claim that can change (prices, rules, schedules, service status, versions) is checked with a refutation search and… |
 | `security-best-practices` | available | 0 | 0 | 0 | — | — | Security frameworks, accessibility guidelines, performance optimization, and code quality best practices for building secure, maintainable, and high-performanc… |
 | `sentry-triage` | available | 0 | 0 | 0 | — | — | Scan live Sentry issues in a Copilot canvas, group them by urgency, and hand issues off for tracking or a fix PR. |
+| `ship24` | available | 0 | 0 | 0 | — | — | Ship24 shipment tracking for Copilot: skills to integrate the Ship24 Tracking API, build webhook receivers and troubleshoot errors, plus the hosted Ship24 MCP… |
 | `signals-dashboard` | available | 0 | 0 | 0 | — | — | Real-time Workshop dashboard with agent signals, honesty calibration, cost-aware desk profiles, and fail-closed Local Delegation. |
 | `site-studio` | available | 0 | 0 | 0 | — | — | Plan, draft, and track a personal website section by section — a shared canvas where you and your agent author content, watch progress, and review every change. |
 | `skill-image-gen` | available | 0 | 0 | 0 | — | — | Generate images using AI directly from your coding workflow. Supports OpenAI (gpt-image-2) and Google Gemini. BYO API key — the skill guides you through setup… |
@@ -729,6 +772,7 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `software-engineering-team` | available | 0 | 0 | 0 | — | — | 7 specialized agents covering the full software development lifecycle from UX design and architecture to security and DevOps. |
 | `sonarqube` | available | 0 | 0 | 0 | — | — | SonarQube is the AI code quality and security verification platform used by millions of developers to catch bugs, vulnerabilities, and leaked secrets. This plu… |
 | `spacefast` | available | 0 | 0 | 0 | — | — | Build and publish websites, dashboards, reports, and small web tools with Spacefast. Includes skills for editing Spaces, sharing previews, connecting domains,… |
+| `speckit-companion` | available | 0 | 0 | 0 | — | — | A live board of every spec in your repo, next to the chat: each spec's specify → plan → tasks → implement pipeline, its documents, task progress and run histor… |
 | `stacked-prs` | available | 0 | 0 | 0 | — | — | Split an existing large branch into smaller stacked PRs on GitHub, Azure DevOps or GitLab, and manage the branches as PRs are merged. |
 | `statuslines` | available | 0 | 0 | 0 | — | — | A checkout-aware session dashboard for Copilot CLI: group pull requests and linked issues by branch/worktree, show local changes and upstream/base divergence,… |
 | `stripe` | available | 0 | 0 | 0 | — | — | Accept payments and grow your business. Stripe's agent plugin includes best practices, upgrade guidance, and our MCP server. |
@@ -736,14 +780,18 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `sumo-logic` | available | 0 | 0 | 0 | — | — | Query Sumo Logic logs, alerts, dashboards, and SIEM insights directly from Copilot. |
 | `swift-mcp-development` | available | 0 | 0 | 0 | — | — | Comprehensive collection for building Model Context Protocol servers in Swift using the official MCP Swift SDK with modern concurrency features. |
 | `technical-spike` | available | 0 | 0 | 0 | — | — | Tools for creation, management and research of technical spikes to reduce unknowns and assumptions before proceeding to specification and implementation of sol… |
+| `telegram-bot-ui` | available | 0 | 0 | 0 | — | — | UI/UX skill that makes Telegram bots look and feel like real products: messages, keyboards, buttons, navigation, streaming AI replies with Stop, HTML widgets,… |
+| `tesseract` | available | 0 | 0 | 0 | — | — | Connects Copilot to Tesseract's hosted MCP server to make pictures, photo and video effects, short clips and multi-scene videos from the conversation. Each job… |
 | `testing-automation` | available | 0 | 0 | 0 | — | — | Comprehensive collection for writing tests, test automation, and test-driven development including unit tests, integration tests, and end-to-end testing strate… |
 | `the-workshop` | available | 0 | 0 | 0 | — | — | Stop being the switchboard between your AI agents — direct a team. The Workshop puts long-running AI agents (desks) in the same room, on the same work, each wi… |
 | `timebase` | available | 0 | 0 | 0 | — | — | Connect your AI agent to TimeBase, a high-performance database for financial market and other time-series data, via MCP tools and skills for QQL query and Time… |
 | `tiny-tool-town-submitter` | available | 0 | 0 | 0 | — | — | Inspect a repository, improve Tiny Tool Town readiness, submit its listing issue, and launch remediation work. |
 | `tmforge` | available | 0 | 0 | 0 | — | — | The Strider agent that comes with the tmforge plugin adds evidence-backed STRIDE threat modeling to GitHub Copilot, with structured risk assessment, determinis… |
 | `token-pacman` | available | 0 | 0 | 0 | — | — | Visualizes live session AI-credit usage as a Pac-Man board with pellets, ghosts, fruit milestones, and game-over limits. |
-| `typescript` | available | 0 | 0 | 0 | — | — | Skills from the TypeScript team for coding agents working with TypeScript, JavaScript, and Node.js. Covers complex TypeScript tasks like upgrades, project setu… |
-| `typescript-mcp-development` | available | 0 | 0 | 0 | — | — | Complete toolkit for building Model Context Protocol (MCP) servers in TypeScript/Node.js using the official SDK. Includes instructions for best practices, a pr… |
+| `tooljet` | available | 0 | 0 | 0 | — | — | Build and edit ToolJet internal tools, dashboards and business applications using an existing ToolJet MCP connection and the maintained app-builder skill. |
+| `tracetoon` | available | 0 | 0 | 0 | — | — | PRs with receipts. And comics. Tracetoon turns the session logs of Claude Code, Codex, Copilot, Cursor and 11 more coding agents into a pull request where ever… |
+| `typescript` | available | 0 | 0 | 0 | — | — | Skills from the TypeScript team for coding agents working with TypeScript, JavaScript, and Node.js, including project setup, strictness, build references, decl… |
+| `typescript-mcp-development` | available | 0 | 0 | 0 | — | — | Build Model Context Protocol (MCP) servers in TypeScript with the official MCP TypeScript SDK 2.x. The plugin includes a skill that generates a server project… |
 | `typespec-m365-copilot` | available | 0 | 0 | 0 | — | — | Comprehensive collection of prompts, instructions, and resources for building declarative agents and API plugins using TypeSpec for Microsoft 365 Copilot exten… |
 | `ui-theme-designer` | available | 0 | 0 | 0 | — | — | Equips AI coding agents with knowledge and tooling for working with UI theme designer, the SAP Design System, and SAP Fiori design tokens. |
 | `ui5` | available | 0 | 0 | 0 | — | — | SAPUI5 / OpenUI5 plugin for GitHub CoPilot. Create and validate UI5 projects, access API documentation, run UI5 linter, get development guidelines and best pra… |
@@ -752,8 +800,10 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `uizze` | available | 0 | 0 | 0 | — | — | Build product-specific interfaces with a focused UIZZE workflow, optional real-screen evidence, and a practical finish check. |
 | `upgrade-agent` | available | 0 | 0 | 0 | — | — | AI-powered upgrade assistant for upgrading and migrating applications. Helps modernize legacy code and upgrade .NET applications to current frameworks. |
 | `usage-insights` | available | 0 | 0 | 0 | — | — | Inspect current and historical GitHub Copilot token and AI-credit usage with per-agent rollups and in-canvas session drill-down. |
+| `ux-grandmaster` | available | 0 | 0 | 0 | — | — | A design methodology for AI agents: frame the problem, research, design with your system and platform guidelines, get an independent critique, measure accessib… |
 | `vercel-plugin` | available | 0 | 0 | 0 | — | — | Build and deploy web apps and agents. Comprehensive Vercel ecosystem plugin — relational knowledge graph, skills for every major product, specialized agents, a… |
 | `visual-pr` | available | 0 | 0 | 0 | — | — | Capture, annotate, and embed screenshots and animated GIF demos in pull request descriptions. Includes Playwright-based UI capture, PIL image annotations, PR e… |
+| `vulnerwise` | available | 0 | 0 | 0 | — | — | Evidence-based audit of known vulnerabilities in Python, npm, Rust and Go dependencies and CycloneDX SBOMs: OSV, CISA KEV, NVD and FIRST EPSS, with fixed versi… |
 | `whatidid` | available | 0 | 0 | 0 | — | — | Turn your Copilot sessions into proof of impact — research-grounded HTML reports with effort estimation, skills analysis, and ROI metrics from local session lo… |
 | `where-was-i` | available | 0 | 0 | 0 | — | — | Reconstruct your dev context (branch, commits, uncommitted work, PR clues) and trigger a resume prompt to continue quickly. |
 | `winappcli` | available | 0 | 0 | 0 | — | — | Windows app development, packaging, and distribution. Helps with creating Windows installers (MSIX), code signing, certificates, Windows SDK and Windows App SD… |
@@ -762,3 +812,4 @@ Machine-readable versions: [`index.json`](index.json) and the kickoff skill's [`
 | `winui` | available | 0 | 0 | 0 | — | — | Agents and skills for WinUI 3 app development. Create new WinUI 3 desktop apps, convert from other frameworks (WPF, WinForms, Electron, Tauri, Flutter) to WinU… |
 | `wiqd` | available | 0 | 0 | 0 | — | — | Developer toolkit for building, validating, provisioning, and publishing Microsoft 365 Copilot plugins, including extensibility capabilities such as declarativ… |
 | `work-hub` | available | 0 | 0 | 0 | — | — | Generic cross-repo command center canvas for GitHub Copilot with onboarding, focus planning, repo health, work signals, and session cleanup. |
+| `wraith` | available | 0 | 0 | 0 | — | — | Skills and agents for data and infrastructure engineering on GCP: dbt on BigQuery, ODCS data contracts, Cloud Run and Terraform. Reviews data and infrastructur… |
