@@ -147,6 +147,9 @@ By default codemap indexes exactly what git would show you: tracked files plus u
 | `outline PATH` | imports and every symbol with line ranges |
 | `show SYMBOL \| PATH:A-B [-C N] [-n]` | exact source of one symbol or range |
 | `refs NAME`, `callers NAME`, `callees SYMBOL` | uses grouped by file and enclosing function |
+| `calls SYMBOL`, `callers TYPE.MEMBER` | calls resolved to exact targets, labelled `scip`, `typed`, `dispatch` or `name` |
+| `flow FROM TO` | shortest call path, through interfaces and traits; if there is none, where runtime dispatch breaks it |
+| `scip FILE [--prefix DIR]` | import compiler-resolved references from a SCIP index (CLI only) |
 | `deps PATH [--depth N]`, `impact PATH\|SYMBOL`, `tests PATH\|SYMBOL` | dependencies, dependents by distance, tests to run |
 | `hierarchy TYPE`, `packages [NAME]`, `cycles` | inheritance tree, declared vs imported packages, import cycles |
 | `schema`, `sql "SELECT …"` | read-only SQL over the index |

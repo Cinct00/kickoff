@@ -558,6 +558,10 @@ class Q:
         return "\n".join(out), avoided
 
     def callers(self, name: str, limit: int = 30, **_):
+        if "." in name or "::" in name:  # Type.member: resolve each call instead of matching the bare name
+            targets = [r for r in self._symbols(name, 50) if r["kind"] in ("function", "method")]
+            if targets:
+                return self._exact_callers(name, targets, limit)
         defs, sure, weak = self._ref_rows(name)
         callers = Counter()
         where = {}
@@ -605,6 +609,69 @@ class Q:
             if len(seen) >= limit:
                 break
         return "\n".join(out), 0
+
+    # ------------------------------------------------------------------ call paths
+    def _callables(self, target: str):
+        rows = [r for r in self._symbols(target, 50) if r["kind"] in ("function", "method")]
+        if not rows:
+            raise QueryError(f"no function or method '{target}' (try: find {target})")
+        return rows
+
+    def calls(self, target: str, limit: int = 40, **_):
+        """Resolved outgoing calls, each labelled with how it was resolved."""
+        from .flow import Flow
+        fl, out = Flow(self), []
+        for r in self._callables(target)[:5]:
+            es = fl.edges(r["id"])
+            out.append(f"{r['qualname']} ({r['path']}:{r['line']}) calls ({len(es)}):")
+            for t, line, how in es[:limit]:
+                s = fl.sym(t)
+                out.append(f"  {line} [{how}] {s['qualname']}  {s['path']}:{s['line']}")
+            if len(es) > limit:
+                out.append("  " + self._more(len(es), limit))
+        return "\n".join(out), 0
+
+    def _exact_callers(self, name, targets, limit):
+        from .flow import Flow
+        fl = Flow(self)
+        ids = {r["id"] for r in targets}
+        rows = fl.callers(ids)
+        out = [f"callers of {name} ({len(rows)}, resolved):"]
+        for sid, line, how, t in rows[:limit]:
+            s = fl.sym(sid)
+            via = f" via {fl.sym(t)['qualname']}" if t not in ids else ""
+            out.append(f"  {s['qualname']}  {s['path']}:{line}  [{how}{via}]")
+        if len(rows) > limit:
+            out.append("  " + self._more(len(rows), limit))
+        _d, sure, weak = self._ref_rows(name)
+        n = len(sure) + len(weak)
+        out.append(f"  unresolved or indirect uses may exist: '{targets[0]['name']}' appears in {n} files (refs {targets[0]['name']})")
+        return "\n".join(out), 0
+
+    def flow(self, src: str, dst: str, depth: int = 10, **_):
+        """Shortest call path between two functions, or where the static path ends."""
+        from .flow import Flow
+        fl = Flow(self)
+        a, b = self._callables(src), self._callables(dst)
+        ia, ib = [r["id"] for r in a], [r["id"] for r in b]
+        chain, reached = fl.path(ia, set(ib), depth)
+        note = ""
+        if chain is None:
+            chain, _ = fl.path(ib, set(ia), depth)
+            note = f" (reversed: {dst} reaches {src})" if chain else ""
+        if chain is None:
+            out = [f"no static call path {src} -> {dst} within {depth} calls ({len(reached)} functions reached)"]
+            ends = fl.boundaries(list(reached)[:300])
+            if ends:
+                out += ["the path may continue through runtime dispatch at:"] + ends
+            return "\n".join(out), 0
+        out = [f"{src} -> {dst}: {len(chain) - 1} calls{note}"]
+        for i, (sid, line, how) in enumerate(chain):
+            s = fl.sym(sid)
+            out.append(f"  {'└ ' if i else ''}{s['qualname']}  {s['path']}:{s['line']}" + (f"  [{how}, line {line}]" if how else ""))
+        paths = {fl.sym(c[0])["path"] for c in chain}
+        avoided = sum(self._file(p)["tokens"] or 0 for p in paths)
+        return "\n".join(out), avoided
 
     # ------------------------------------------------------------------ dependencies
     def _dependents(self, fid: int) -> set:
