@@ -66,10 +66,10 @@ def main() -> None:
     how = "the `codemap` tool or `codemap <cmd>`"
     if stats:
         ctx = (f"codemap index for this repo: {stats[0]} files, {stats[1]} symbols. Navigate with {how} "
-               "(overview, map, find, def, outline, show, refs, callers, impact) before grepping or reading whole files.")
+               "(explore, overview, map, find, def, outline, show, refs, callers, impact) before grepping or reading whole files.")
     else:
         ctx = (f"codemap is indexing this repo in the background. Navigate with {how} "
-               "(overview, map, find, def, outline, show, refs, impact) before grepping or reading whole files.")
+               "(explore, overview, map, find, def, outline, show, refs, impact) before grepping or reading whole files.")
     emit(fmt, ctx)
 
 

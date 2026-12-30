@@ -5,4 +5,4 @@ cache directory, updated incrementally, and queried through a CLI or a
 single-tool MCP server.
 """
 VERSION = "1.2.0"
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5

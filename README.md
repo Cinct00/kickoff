@@ -157,6 +157,9 @@ codemap find user session             # symbol search (camelCase/snake_case awar
 codemap outline src/auth.py           # every symbol with line ranges, instead of reading the file
 codemap show AuthService.login        # exactly one symbol's source
 codemap refs AuthService              # uses grouped by file and enclosing function
+codemap explore "how is an order cancelled"   # one call: call path, source and callers of the best matches
+codemap flow Api.Post Repo.Save       # call path between two functions, through interfaces and DI
+codemap di IOrderService              # C#: what the container injects, and where
 codemap impact src/models/user.py     # dependents by distance + tests to run
 ```
 
@@ -253,7 +256,7 @@ Everything discovered, and anything you are about to install, goes through `tool
 | `toolkit.py selftest` | Proves it on **your** machine: runs every hook in both the Claude and Copilot formats with realistic input, the codemap MCP server (including its refusal to write files), the local-first redirect against your own clone, vet against a planted malicious plugin, and discover. PASS / FAIL / SKIP per check, in a sandbox that leaves nothing behind. The session hook re-runs it weekly in the background and warns your next session if a check starts failing. |
 | `toolkit.py discover` / `vet` | Inventory of everything agent-related on the device and repo; security scan of any plugin, skill, hook or MCP config (`--git owner/repo` to vet before installing). |
 | `toolkit.py catalog` | Rescans upstream marketplaces; a weekly workflow opens a PR when something new appears. |
-| `python3 -m unittest discover -s tests` | 147 tests: codemap extraction/resolution/queries/MCP across languages, untrusted-repo safety, change review (incl. HTML escaping), install, adopt, doctor, every hook, the PR action. |
+| `python3 -m unittest discover -s tests` | 166 tests: codemap extraction/resolution/queries/MCP across languages, untrusted-repo safety, change review (incl. HTML escaping), install, adopt, doctor, every hook, the PR action. |
 
 See [docs/maintenance.md](docs/maintenance.md) for the loops and the Copilot user-level migration, [docs/architecture.md](docs/architecture.md) for the design, [docs/platforms.md](docs/platforms.md) for the per-client compatibility matrix, and [docs/contributing.md](docs/contributing.md) for adding components.
 

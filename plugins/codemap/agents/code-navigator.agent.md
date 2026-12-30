@@ -14,8 +14,8 @@ Use codemap for everything structural: the `codemap` MCP tool if present, else `
 ## Method
 
 1. Orient: `overview` (skip if the question already names files or symbols).
-2. Locate: `find <terms>` / `def <Name>`; for a feature, `map --focus <best file or symbol> --budget 1500`.
-3. Trace: `refs`, `callers`, `callees`, `deps`, `hierarchy` as the question needs. Follow at most the 3–5 most relevant leads.
+2. For "how does X work", run `explore <question>` first; it often answers in one call. Otherwise locate: `find <terms>` / `def <Name>`; for a feature, `map --focus <best file or symbol> --budget 1500`.
+3. Trace: `flow A B`, `di <Interface>` (C#), `refs`, `callers`, `callees`, `deps`, `hierarchy` as the question needs. Follow at most the 3–5 most relevant leads.
 4. Read only slices: `show <Symbol>` or `show path:A-B`; `outline` before ever opening a whole file.
 5. For change questions: `impact <path|Symbol>` for dependents and tests.
 6. Stop as soon as you can answer; do not survey the whole repo.

@@ -16,7 +16,7 @@ TOOL = {
     "name": "codemap",
     "description": (
         "Query the code map of the current repository instead of grepping or reading whole files. "
-        "cmd examples: 'overview', 'map --budget 1500 --focus src/api.py', 'find user session', 'def UserService', "
+        "cmd examples: 'explore how is an order cancelled' (one call: call path, source, callers), 'overview', 'map --budget 1500 --focus src/api.py', 'find user session', 'def UserService', "
         "'outline src/auth.py', 'show UserService.login', 'refs get_user', 'callers save', 'deps src/db.py', "
         "'impact src/models/user.py', 'packages', 'sql \"SELECT …\"'. Run 'help' for all commands. "
         "Read-only and limited to this repository: --repo, --db and --out are refused."
@@ -28,8 +28,8 @@ TOOL = {
         "required": ["cmd"],
     },
 }
-INSTRUCTIONS = ("codemap indexes this repository's symbols, imports and references. Start with 'overview' or "
-                "'map', locate with 'find'/'def', read with 'outline'/'show', and check 'impact' before editing.")
+INSTRUCTIONS = ("codemap indexes this repository's symbols, imports and references. Start with 'explore <question or symbol names>'; use 'overview' or "
+                "'map' to orient, locate with 'find'/'def', read with 'outline'/'show', and check 'impact' before editing.")
 
 
 def _call(cmd: str) -> tuple[str, bool]:
