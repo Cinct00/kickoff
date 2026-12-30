@@ -610,6 +610,11 @@ class Q:
                 break
         return "\n".join(out), 0
 
+    # ------------------------------------------------------------------ explore
+    def explore(self, query: str, budget: int = 4000, **_):
+        from .explore import Explore
+        return Explore(self).run(query, max(800, budget))
+
     # ------------------------------------------------------------------ call paths
     def _callables(self, target: str):
         rows = [r for r in self._symbols(target, 50) if r["kind"] in ("function", "method")]
@@ -648,6 +653,12 @@ class Q:
         out.append(f"  unresolved or indirect uses may exist: '{targets[0]['name']}' appears in {n} files (refs {targets[0]['name']})")
         return "\n".join(out), 0
 
+    def di(self, name: str | None = None, limit: int = 60, **_):
+        """Dependency injection: what is registered for a service, what a type provides, and who receives it."""
+        from .di import DI
+        from .flow import Flow
+        return DI(Flow(self)).report(name, limit), 0
+
     def flow(self, src: str, dst: str, depth: int = 10, **_):
         """Shortest call path between two functions, or where the static path ends."""
         from .flow import Flow
@@ -668,7 +679,7 @@ class Q:
         out = [f"{src} -> {dst}: {len(chain) - 1} calls{note}"]
         for i, (sid, line, how) in enumerate(chain):
             s = fl.sym(sid)
-            out.append(f"  {'└ ' if i else ''}{s['qualname']}  {s['path']}:{s['line']}" + (f"  [{how}, line {line}]" if how else ""))
+            out.append(f"  {'└ ' if i else ''}{s['qualname']}  {s['path']}:{s['line']}" + (f"  [{how}, {fl.registration(chain[i - 1][0], sid) if how == 'di' else f'line {line}'}]" if how else ""))
         paths = {fl.sym(c[0])["path"] for c in chain}
         avoided = sum(self._file(p)["tokens"] or 0 for p in paths)
         return "\n".join(out), avoided

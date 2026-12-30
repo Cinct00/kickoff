@@ -23,11 +23,15 @@ The index lives in your user cache, not the repo, and covers what git tracks (gi
 |---|---|---|
 | What is this repo? | `overview` (~250 tokens) | README + directory listing + opening files |
 | What matters, structurally? | `map` (1k-token ranked signatures); `map --focus <file or symbol>` for the neighbourhood of what you're working on; `--budget 3000` for a bigger picture | reading central files |
+| How does X work? | `explore <question or symbol names>`: call path, source and callers in one call (`--budget 6000` for more) | five or six separate lookups |
 | Where is X? | `find <terms>` (camelCase/snake_case aware), `def <Name>` | `grep -rn` |
 | What's in this file? | `outline <path>` | reading the file |
 | Show me X | `show <Name>`, `show Class.method`, `show path:120-180` | reading the file to find it |
 | Who uses X? | `refs <Name>`; `callers <Name>` for function-level | grep + opening each hit |
-| What does X use? | `callees <Symbol>`, `deps <path>` | reading imports by hand |
+| Who calls exactly this method? | `callers Type.Member` (resolved, including calls through its interface) | filtering same-name hits |
+| How does A reach B? | `flow A B` | stepping through callers by hand |
+| Which implementation is injected? (C#) | `di <Interface>`; `di` lists every registration | grepping `AddScoped` |
+| What does X use? | `calls <Symbol>` (exact), `callees <Symbol>`, `deps <path>` | reading imports by hand |
 | What breaks if I change X? | `impact <path or Symbol>` lists dependents by distance and the tests to run | guessing |
 | Type relationships | `hierarchy <Type>` | grepping `extends`/`implements` |
 | Third-party packages | `packages`, `packages <name>` (declared vs actually imported) | reading manifests |
@@ -36,6 +40,7 @@ The index lives in your user cache, not the repo, and covers what git tracks (gi
 
 ## Rules
 
+- **For "how does X work", start with `explore`.** The source it prints is verbatim: do not open those files again. If it says "weak match", use other words or `find`.
 - **Map before you read.** Start with `overview` or `map` in an unfamiliar repo, and `find`/`def` when you know a name. Read code with `show` (one symbol) or `outline` (one file), not by opening whole files.
 - **Open a whole file only when you will edit most of it**, or after `outline` shows it is short (the header gives its size in tokens).
 - **Before editing shared code, run `impact`** and include its test list in your verification.

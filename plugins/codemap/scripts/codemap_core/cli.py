@@ -15,6 +15,8 @@ from .util import default_db_path, est_tokens, find_repo_root
 
 COMMANDS_HELP = """commands (cheapest first — reach for these before grep or reading whole files):
   overview                     repo at a glance: languages, dirs, entry points, central files, packages (~250 tokens)
+  explore QUESTION|NAMES       one call for "how does X work": call path, source and callers of the best matches
+                               [--budget N] (default 4000 tokens)
   map [--budget N] [--focus X] ranked signatures across the repo within a token budget (default 1024)
   tree [PATH] [--depth N]      directory summary with file counts and token sizes
   files PATTERN                list files by glob or substring
@@ -26,6 +28,7 @@ COMMANDS_HELP = """commands (cheapest first — reach for these before grep or r
   callers NAME / callees SYM   call-graph style views
   calls SYM                    outgoing calls resolved to exact targets, labelled scip/typed/dispatch/name
   flow FROM TO                 shortest call path between two functions, or where runtime dispatch breaks it
+  di [TYPE]                    C# dependency injection: what is registered for an interface, and who it is injected into
   scip FILE.scip               import compiler-resolved references (CLI only)
   deps PATH [--depth N]        what a file uses / what uses it
   impact PATH|SYMBOL           transitive dependents + tests to run before changing it
@@ -73,8 +76,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("refs", "references"); p.add_argument("name"); p.add_argument("--limit", type=int, default=25)
     p = add("callers"); p.add_argument("name"); p.add_argument("--limit", type=int, default=30)
     p = add("callees"); p.add_argument("target"); p.add_argument("--limit", type=int, default=30)
+    p = add("explore", "ask"); p.add_argument("query", nargs="+"); p.add_argument("--budget", type=int, default=4000)
     p = add("calls"); p.add_argument("target"); p.add_argument("--limit", type=int, default=40)
     p = add("flow", "path"); p.add_argument("src"); p.add_argument("dst"); p.add_argument("--depth", type=int, default=10)
+    p = add("di"); p.add_argument("name", nargs="?"); p.add_argument("--limit", type=int, default=60)
     p = add("scip"); p.add_argument("file"); p.add_argument("--prefix", default="", help="project folder, if the index paths are relative to it")
     p = add("deps"); p.add_argument("path"); p.add_argument("--depth", type=int, default=1); p.add_argument("--limit", type=int, default=25)
     p = add("impact"); p.add_argument("target"); p.add_argument("--depth", type=int, default=2); p.add_argument("--limit", type=int, default=30)
@@ -95,7 +100,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 ALIASES = {"changes": "review", "ov": "overview", "ls": "files", "search": "find", "define": "def", "ol": "outline", "cat": "show",
-           "references": "refs", "types": "hierarchy", "pkgs": "packages", "path": "flow"}
+           "references": "refs", "types": "hierarchy", "pkgs": "packages", "path": "flow", "ask": "explore"}
 NO_LOG = {"index", "status", "savings", "schema", "sql", "mcp"}
 
 
@@ -150,6 +155,9 @@ def dispatch(args, out=sys.stdout, err=sys.stderr) -> int:
         elif cmd == "find":
             kw["query"] = " ".join(kw["query"])
             text, avoided = q.find(**kw)
+        elif cmd == "explore":
+            kw["query"] = " ".join(kw["query"])
+            text, avoided = q.explore(**kw)
         elif cmd == "outline":
             kw["doc"] = not kw.pop("no_doc")
             text, avoided = q.outline(**kw)
@@ -208,8 +216,11 @@ def run_line(line: str, out, err, restricted: bool = False) -> int:
     try:
         argv = shlex.split(line)
     except ValueError as e:
-        print(f"codemap: cannot parse command: {e}", file=err)
-        return 2
+        argv = line.split()
+        if (argv[1:] if argv[:1] == ["codemap"] else argv)[:1] not in (["explore"], ["ask"]):
+            print(f"codemap: cannot parse command: {e}", file=err)
+            return 2
+        # A plain question may hold an apostrophe ("the user's basket"), which shell syntax reads as an open quote.
     if argv and argv[0] == "codemap":
         argv = argv[1:]
     if argv and argv[0] == "mcp":

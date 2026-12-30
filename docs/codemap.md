@@ -147,8 +147,10 @@ By default codemap indexes exactly what git would show you: tracked files plus u
 | `outline PATH` | imports and every symbol with line ranges |
 | `show SYMBOL \| PATH:A-B [-C N] [-n]` | exact source of one symbol or range |
 | `refs NAME`, `callers NAME`, `callees SYMBOL` | uses grouped by file and enclosing function |
-| `calls SYMBOL`, `callers TYPE.MEMBER` | calls resolved to exact targets, labelled `scip`, `typed`, `dispatch` or `name` |
+| `calls SYMBOL`, `callers TYPE.MEMBER` | calls resolved to exact targets, labelled `scip`, `typed`, `di`, `dispatch` or `name` |
 | `flow FROM TO` | shortest call path, through interfaces and traits; if there is none, where runtime dispatch breaks it |
+| `explore QUESTION\|NAMES [--budget N]` | one call for "how does X work": call path, source and callers of the best matches (default 4,000 tokens) |
+| `di [TYPE]` | C# dependency injection: what is registered for a service, with lifetime and line, and who it is injected into |
 | `scip FILE [--prefix DIR]` | import compiler-resolved references from a SCIP index (CLI only) |
 | `deps PATH [--depth N]`, `impact PATH\|SYMBOL`, `tests PATH\|SYMBOL` | dependencies, dependents by distance, tests to run |
 | `hierarchy TYPE`, `packages [NAME]`, `cycles` | inheritance tree, declared vs imported packages, import cycles |
@@ -158,6 +160,25 @@ By default codemap indexes exactly what git would show you: tracked files plus u
 Global options: `--repo PATH`, `--db PATH`, `--no-refresh`. Environment: `CODEMAP_CACHE` (index directory), `CODEMAP_DB`, `CODEMAP_REFRESH=0`, `CODEMAP_HOOK=0`, `CODEMAP_MAX_FILE_BYTES`.
 
 Safety: repositories are untrusted. codemap never reads a symlink that leads outside the repository, a device or FIFO, or a file over `CODEMAP_MAX_FILE_BYTES` (default 1 MB). The MCP tool is read-only and bound to its own repository (`CODEMAP_REPO` or the working directory): it refuses `--repo`, `--db` and `review --out`, so an agent acting on injected instructions cannot point it at other directories or make it write files. Use the CLI for those.
+
+## Explore
+
+`explore` takes a plain question, symbol names, or both. Names are looked up exactly. Other words are matched (with light stemming) against symbol names, enclosing types, paths, signatures and doc comments. Symbols that account for several different words of the question rank first, and matches that call each other raise each other. Tests, samples, benchmarks, generated code, data-only types and constants rank lower. The answer holds the call path between the matches, their source, and who uses them, within the budget. When no symbol covers more than one word it says "weak match".
+
+Checked on 36 questions about eight public C# and Rust repositories, counting the symbols that a good answer must show:
+
+| Questions | Symbols shown | Average tokens per answer |
+|---|---:|---:|
+| 23 used while tuning the ranking | 28 of 29 | 2,500 |
+| 13 on three repositories not used for tuning, scored after the ranking was fixed | 12 of 13 | 2,500 |
+
+The questions and expected symbols were written by the same author as the code, so treat this as a regression check, not a benchmark. Answers take well under a second on ordinary repositories and up to about 3 s on one with 450,000 symbols.
+
+## Dependency injection (C#)
+
+`di` reads Microsoft.Extensions.DependencyInjection registrations: `Add`/`TryAdd` with `Scoped`, `Singleton` or `Transient`, keyed variants, `typeof(...)` pairs, factories (`sp => new Foo()`), forwarding (`sp => sp.GetRequiredService<Foo>()`), `AddHttpClient<I, T>`, `AddHostedService`, `AddDbContext` and `ServiceDescriptor`. `flow` and `explore` then go from an interface to the implementation the container provides, and try other implementations only if that finds no path.
+
+It never guesses. Implementations chosen at runtime show as `?`. Assembly scanning (`Scan`, `AddMediatR`) and calls whose service type is left to the compiler (`AddSingleton(options)`) are listed by location. Conditional registrations are all listed; it does not work out which branch runs. Autofac and other containers are not read.
 
 ## How agents reach it
 

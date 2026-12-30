@@ -26,7 +26,9 @@ CREATE TABLE IF NOT EXISTS symbols(
   signature TEXT, doc TEXT, parent_id INT, exported INT, rank REAL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS sym_name ON symbols(name);
 CREATE INDEX IF NOT EXISTS sym_file ON symbols(file_id, line);
+CREATE INDEX IF NOT EXISTS sym_parent ON symbols(parent_id);
 CREATE TABLE IF NOT EXISTS bases(symbol_id INT, base TEXT);
+CREATE INDEX IF NOT EXISTS bases_sym ON bases(symbol_id);
 CREATE INDEX IF NOT EXISTS bases_base ON bases(base);
 CREATE TABLE IF NOT EXISTS idents(file_id INT, name TEXT, count INT, lines TEXT, PRIMARY KEY(file_id, name)) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS idents_name ON idents(name);
