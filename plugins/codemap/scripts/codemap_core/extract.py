@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 
 MAX_SIG = 160
-MAX_LINES_PER_IDENT = 20
+MAX_LINES_PER_IDENT = 2000  # a low cap silently drops callers in large files
 
 
 @dataclass

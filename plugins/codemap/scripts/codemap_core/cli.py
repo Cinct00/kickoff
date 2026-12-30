@@ -24,6 +24,9 @@ COMMANDS_HELP = """commands (cheapest first — reach for these before grep or r
   show SYMBOL|PATH:A-B         print exactly one symbol's source (or a line range)
   refs NAME                    who uses NAME, grouped by file with enclosing function
   callers NAME / callees SYM   call-graph style views
+  calls SYM                    outgoing calls resolved to exact targets, labelled scip/typed/dispatch/name
+  flow FROM TO                 shortest call path between two functions, or where runtime dispatch breaks it
+  scip FILE.scip               import compiler-resolved references (CLI only)
   deps PATH [--depth N]        what a file uses / what uses it
   impact PATH|SYMBOL           transitive dependents + tests to run before changing it
   tests PATH|SYMBOL            just the tests likely affected
@@ -70,6 +73,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("refs", "references"); p.add_argument("name"); p.add_argument("--limit", type=int, default=25)
     p = add("callers"); p.add_argument("name"); p.add_argument("--limit", type=int, default=30)
     p = add("callees"); p.add_argument("target"); p.add_argument("--limit", type=int, default=30)
+    p = add("calls"); p.add_argument("target"); p.add_argument("--limit", type=int, default=40)
+    p = add("flow", "path"); p.add_argument("src"); p.add_argument("dst"); p.add_argument("--depth", type=int, default=10)
+    p = add("scip"); p.add_argument("file"); p.add_argument("--prefix", default="", help="project folder, if the index paths are relative to it")
     p = add("deps"); p.add_argument("path"); p.add_argument("--depth", type=int, default=1); p.add_argument("--limit", type=int, default=25)
     p = add("impact"); p.add_argument("target"); p.add_argument("--depth", type=int, default=2); p.add_argument("--limit", type=int, default=30)
     p = add("tests"); p.add_argument("target"); p.add_argument("--depth", type=int, default=2)
@@ -89,7 +95,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 ALIASES = {"changes": "review", "ov": "overview", "ls": "files", "search": "find", "define": "def", "ol": "outline", "cat": "show",
-           "references": "refs", "types": "hierarchy", "pkgs": "packages"}
+           "references": "refs", "types": "hierarchy", "pkgs": "packages", "path": "flow"}
 NO_LOG = {"index", "status", "savings", "schema", "sql", "mcp"}
 
 
@@ -125,6 +131,16 @@ def dispatch(args, out=sys.stdout, err=sys.stderr) -> int:
             if first:
                 print("codemap: building index for this repo (first run)…", file=err, flush=True)
             store.refresh(lazy=not first)
+        if cmd == "scip":
+            from .scip import ScipError, import_scip
+            try:
+                st = import_scip(store, Path(args.file), args.prefix)
+            except (OSError, IndexError, ScipError) as e:
+                print(f"codemap: cannot import {args.file}: {e}", file=err)
+                return 2
+            print(f"scip: {st['matched']}/{st['documents']} files matched, {st['references']} references"
+                  + (f", {st['stale']} skipped (index does not match the current source)" if st["stale"] else ""), file=out)
+            return 0
         if cmd == "review":
             return _review(store, args, out, err)
         q = Q(store)
@@ -208,6 +224,9 @@ def run_line(line: str, out, err, restricted: bool = False) -> int:
         if e.code in (0, None):  # --help / --version
             return 0
         print("codemap: invalid arguments. " + COMMANDS_HELP, file=err)
+        return 2
+    if restricted and args.cmd == "scip":
+        print("codemap: 'scip' is not available from the MCP tool: it reads files by path. Run the codemap CLI yourself.", file=err)
         return 2
     if restricted:
         used = [flag for attr, flag in MCP_FORBIDDEN if getattr(args, attr, None)]
